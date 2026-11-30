@@ -161,7 +161,7 @@ Der **Taktmerker** ist ein Merkerbyte, das die CPU selbst schreibt: Jedes seiner
 
 **So wird er aktiviert**:
 - In der echten CPU: *Eigenschaften der CPU → Zyklus/Taktmerker*. Das Kästchen anhaken, das Byte wählen (zum Beispiel MB100) und die Hardwarekonfiguration laden.
-- Im Simulator genauso: im Explorer **Station(1) ▸ Hardware** (Doppelklick; die Schaltfläche **Hardware** in der Leiste ist eine Abkürzung) → Doppelklick auf die **CPU** → Register *Zyklus/Taktmerker*. Das Kästchen anhaken, das Byte eingeben und *OK* drücken. Danach *Station ▸ Speichern und übersetzen* und *Zielsystem ▸ Laden in Baugruppe*, das die CPU in STOP schalten will. Bis sie geladen ist, behält die CPU die vorige Konfiguration.
+- Im Simulator genauso: im Explorer **Hardware**, die erste Zeile des Ordners, in dem das Projekt liegt (Doppelklick; die Schaltfläche **Hardware** in der Leiste ist eine Abkürzung; sie gilt für alle Projekte des Ordners) → Doppelklick auf die **CPU** → Register *Zyklus/Taktmerker*. Das Kästchen anhaken, das Byte eingeben und *OK* drücken. Danach *Station ▸ Speichern und übersetzen* und *Zielsystem ▸ Laden in Baugruppe*, das die CPU in STOP schalten will. Bis sie geladen ist, behält die CPU die vorige Konfiguration.
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|---|

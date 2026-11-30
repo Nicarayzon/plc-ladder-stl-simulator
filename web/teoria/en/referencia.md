@@ -162,7 +162,7 @@ Bit memory is the programmer's "bit RAM". It is used for:
 
 **How to enable it**:
 - On the real CPU: *CPU properties → Cycle/Clock memory*. Tick the box, choose the byte (for example, MB100) and download the hardware configuration.
-- In the simulator, the same way: in the explorer, **Station(1) ▸ Hardware** (double-click; the **Hardware** button of the toolbar is a shortcut) → double-click the **CPU** → *Cycle/Clock Memory* tab. Tick the box, type the byte and press *OK*. Then *Station ▸ Save and Compile* and *PLC ▸ Download to Module*, which asks to switch the CPU to STOP. Until it is downloaded, the CPU keeps the previous configuration.
+- In the simulator, the same way: in the explorer, **Hardware**, the first row of the project's folder (double-click; the **Hardware** button of the toolbar is a shortcut; it is the same for all the projects of the folder) → double-click the **CPU** → *Cycle/Clock Memory* tab. Tick the box, type the byte and press *OK*. Then *Station ▸ Save and Compile* and *PLC ▸ Download to Module*, which asks to switch the CPU to STOP. Until it is downloaded, the CPU keeps the previous configuration.
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|---|

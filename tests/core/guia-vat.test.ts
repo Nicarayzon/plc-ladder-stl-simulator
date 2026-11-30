@@ -12,7 +12,7 @@ const ids = (e: EstadoVat) => { const p = pasoGuiaVat(e); return [p.n, ...p.obje
 
 describe('pasos de la guía de la tabla de variables', () => {
   it('el camino completo: clic derecho en Bloques, Insertar nuevo objeto, Tabla de variables, gafas y operando', () => {
-    expect(ids(NADA)).toEqual([1, 'bloques', 'proyecto', 'abrir-proyectos']);
+    expect(ids(NADA)).toEqual([1, 'bloques', 'proyecto', 'carpeta', 'abrir-proyectos']);
     expect(ids({ ...NADA, menuInsertar: true })).toEqual([2, 'insertar-objeto']);
     // con el submenú abierto (el menú de arriba sigue abierto)
     expect(ids({ ...NADA, menuInsertar: true, menuVat: true })).toEqual([3, 'nueva-vat']);
@@ -33,7 +33,7 @@ describe('pasos de la guía de la tabla de variables', () => {
 
   it('si el proyecto ya tiene una tabla, enseña a abrirla (y, si Bloques está plegada, a desplegarla)', () => {
     const p = pasoGuiaVat({ ...NADA, existente: 'VAT_1' });
-    expect([p.n, ...p.objetivos.map((o) => o.id)]).toEqual([3, 'vat-fila', 'bloques', 'proyecto', 'abrir-proyectos']);
+    expect([p.n, ...p.objetivos.map((o) => o.id)]).toEqual([3, 'vat-fila', 'bloques', 'proyecto', 'carpeta', 'abrir-proyectos']);
     expect(p.objetivos[0].texto).toBe(es.guiaVat.abrir('VAT_1'));
     expect(p.objetivos[1].texto).toBe(es.guiaVat.desplegar('VAT_1'));
     // con la tabla abierta, lo de siempre

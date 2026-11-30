@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nuevoProyecto } from './explorador';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 let app: ElectronApplication;
@@ -28,12 +29,11 @@ test.afterAll(async () => {
 const lampsOn = (desde: number, hasta: number) => Promise.all(Array.from({ length: hasta - desde + 1 }, (_, i) => win.locator('.lamp.on', { hasText: `124.${desde + i}` }).count())).then((v) => v.join(''));
 
 test('FC 82 y FC 83: sin ellos, aviso y STOP; arrastrados desde la biblioteca, funcionan', async () => {
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Zonas');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
-  // árbol: Equipo(1) ▸ Hardware y Bloques
-  await expect(win.locator('.ex-sub', { hasText: 'Equipo(1)' })).toHaveCount(1);
-  await expect(win.locator('.ex-hw')).toContainText('Hardware');
+  await nuevoProyecto(win, 'Zonas');
+  // árbol: el Hardware (primera fila de la carpeta madre, sin «Equipo(1)») y los Bloques del proyecto
+  await expect(win.locator('.ex-hw[data-guia="hw-fila"]')).toHaveCount(1);
+  await expect(win.locator('.explorer')).not.toContainText('Equipo(1)');
+  await expect(win.locator('.ex-hw[data-guia="hw-fila"]')).toContainText('Hardware');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText([
@@ -144,7 +144,7 @@ test('KOP: el cuadro FC 82 del catálogo copia el bloque si falta', async () => 
 
 test('hardware: guardado sin cargar avisa; al cargarlo, la marca de ciclo funciona', async () => {
   win.on('dialog', (d) => { void d.accept(); });
-  await win.locator('.ex-hw').dblclick();
+  await win.locator('.ex-hw[data-guia="hw-fila"]').dblclick();
   const hw = win.locator('.vflot.hwc');
   await expect(hw.locator('.hwc-tabla tbody tr')).toHaveCount(6);
   await hw.locator('.hwc-tabla tr', { hasText: 'CPU compacta' }).click({ button: 'right' });
@@ -160,13 +160,13 @@ test('hardware: guardado sin cargar avisa; al cargarlo, la marca de ciclo funcio
   await hw.locator('.vflot-head button[aria-label="Cerrar"]').click();
   // la franja de estado avisa y la marca de ciclo aún no funciona
   await expect(win.locator('.load-status')).toContainText('no está cargado en la CPU');
-  await expect(win.locator('.ex-hw')).toContainText('sin cargar');
+  await expect(win.locator('.ex-hw[data-guia="hw-fila"]')).toContainText('sin cargar');
   // abrir desde la franja y cargar
   await win.locator('.load-status button', { hasText: 'Abrir el Hardware' }).click();
   await hw.locator('button[aria-label="Cargar en módulo"]').click();
   await expect(hw.locator('.hwc-estado')).toContainText('cargada en la CPU');
   await hw.locator('.vflot-head button[aria-label="Cerrar"]').click();
-  await expect(win.locator('.ex-hw')).toContainText('marca de ciclo MB 100');
+  await expect(win.locator('.ex-hw[data-guia="hw-fila"]')).toContainText('marca de ciclo MB 100');
   await expect(win.locator('.load-status')).not.toContainText('no está cargado');
   expect(errores).toEqual([]);
 });

@@ -90,8 +90,8 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 .block-tab.active { box-shadow: inset 0 2px 0 var(--accent); }
 .vatf { box-shadow: var(--sombra-2), 0 14px 44px rgba(0, 0, 0, 0.3); }
 
-/* explorador: el bloque abierto, con la marca del acento */
-.ex-block.cur { box-shadow: inset 3px 0 0 var(--accent); }
+/* explorador: el bloque abierto ya no lleva la marca del acento a la izquierda (lo pidió el usuario); destaca por su
+   nombre y su etiqueta (workbench.css, «.ex-block.cur») */
 
 /* LED de estado (RUN, STOP, SF, FRCE): con un punto de brillo, como una lente */
 .led.on, .lamp.on .lamp-led { background-image: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 46%); }

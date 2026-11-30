@@ -13,7 +13,7 @@ const ids = (e: EstadoGuia) => { const p = pasoGuia(e); return [p.n, ...p.objeti
 describe('pasos de la guía', () => {
   it('el camino completo, de 1 a 7 y hecho', () => {
     // 1: el Hardware del explorador (y, si no se ve, lo que hay que abrir para verlo)
-    expect(ids(SIN)).toEqual([1, 'hw-fila', 'equipo', 'proyecto', 'abrir-proyectos']);
+    expect(ids(SIN)).toEqual([1, 'hw-fila', 'carpeta', 'abrir-proyectos']);
     // 2: ventana abierta, la CPU
     expect(ids({ ...SIN, hw: abierta() })).toEqual([2, 'cpu-fila']);
     // 3–5: propiedades de la CPU
@@ -58,7 +58,7 @@ describe('pasos de la guía', () => {
 
   it('cada paso tiene su texto en los tres idiomas', () => {
     for (const t of [es, en, de]) {
-      for (const k of ['titulo', 'hecho', 'saltar', 'cerrar', 'hwFila', 'equipo', 'proyecto', 'explorador', 'cpu', 'pestana', 'casilla', 'guardar', 'cargar', 'reabrir'] as const) {
+      for (const k of ['titulo', 'hecho', 'saltar', 'cerrar', 'hwFila', 'proyecto', 'carpeta', 'explorador', 'cpu', 'pestana', 'casilla', 'guardar', 'cargar', 'reabrir'] as const) {
         expect(t.guia[k].length, k).toBeGreaterThan(3);
       }
       expect(t.guia.byte(100)).toContain('100');

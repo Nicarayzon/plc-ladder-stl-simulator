@@ -6,7 +6,7 @@ import { expect, type Page } from '@playwright/test';
 export async function marcaCiclo(win: Page, activa: boolean, byte = 0) {
   const aceptar = (d: { accept: () => Promise<void> }) => { void d.accept(); };
   win.on('dialog', aceptar);
-  await win.locator('.ex-hw').dblclick();
+  await win.locator('.ex-hw[data-guia="hw-fila"]').dblclick();
   const hw = win.locator('.vflot.hwc');
   await expect(hw).toHaveCount(1);
   await hw.locator('.hwc-tabla tr', { hasText: 'CPU compacta' }).dblclick();

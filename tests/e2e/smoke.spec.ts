@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marcaCiclo } from './hardware';
+import { nuevoProyecto } from './explorador';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const banco = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../src/content/banco_ejercicios.json'), 'utf-8'));
@@ -39,7 +40,7 @@ test('arranca en el simulador libre sin los modos de práctica', async () => {
 test('inicio y versión', async () => {
   await goto('inicio');
   const { version } = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../package.json'), 'utf-8'));
-  expect(version).toBe('0.29.1');
+  expect(version).toBe('0.30.0');
   await expect(win.locator('.brand')).toContainText(`v${version}`);
   await expect(win.locator('h1')).toHaveText('Automatizacion');
 });
@@ -196,9 +197,7 @@ test('simulador libre: proyectos, OB1, interruptores E124 y teclas', async () =>
   await expect(win.locator('.lamp', { hasText: '124.7' })).toHaveCount(1);
   await expect(win.locator('body')).not.toContainText('Motor');
   // proyecto nuevo con nombre y OB1 dentro
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Cintas');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'Cintas');
   await expect(win.locator('.load-status')).toContainText('Falta el OB1');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await expect(win.locator('.ex-block.cur')).toContainText('OB1');
@@ -247,7 +246,7 @@ test('simulador libre: proyectos, OB1, interruptores E124 y teclas', async () =>
   await expect(win.locator('.vflot.hwc')).toHaveCount(1);
   await win.locator('.vflot.hwc .vflot-head button[aria-label="Cerrar"]').click();
   await expect(win.locator('.vflot.hwc')).toHaveCount(0);
-  await win.locator('.ex-hw').dblclick();
+  await win.locator('.ex-hw[data-guia="hw-fila"]').dblclick();
   await win.locator('.hwc-tabla tr', { hasText: 'CPU compacta' }).dblclick();
   await win.locator('.hwp-tab', { hasText: 'Ciclo/Marca de ciclo' }).click();
   await win.locator('.modal label.check', { hasText: 'Marca de ciclo' }).locator('input').check();
@@ -287,9 +286,7 @@ test('simulador libre: proyectos, OB1, interruptores E124 y teclas', async () =>
 
 test('analógicas: un indicador de 0 a 10 V por cada PAW, uno debajo de otro (27712 = 10 V); las marcas se ocultan', async () => {
   await goto('simulador');
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Analógica');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'Analógica');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText('L PEW 256\nT PAW 256\nL PEW 258\nT PAW 258\nU E 124.0\n= M 10.0\n');
@@ -388,9 +385,7 @@ test('panel de E/S: títulos destacados y «Todas a 0» con forma de botón', as
 
 test('palabras que se pisan: aviso subrayado en el editor; RUN verde y STOP rojo rellenos', async () => {
   await goto('simulador');
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Solapadas');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'Solapadas');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText('L PEW 128\nT PAW 128\nL PEW 129\nT PAW 129\n');

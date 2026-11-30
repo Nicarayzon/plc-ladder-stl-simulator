@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nuevoProyecto } from './explorador';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 async function arrancar(nombre: string, codigo: string) {
@@ -17,9 +18,7 @@ async function arrancar(nombre: string, codigo: string) {
   win.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
   await win.evaluate(() => { window.location.hash = '#/simulador'; });
   await win.waitForTimeout(800);
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill(nombre);
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, nombre);
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText(codigo);

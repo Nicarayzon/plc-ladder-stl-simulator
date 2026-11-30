@@ -40,6 +40,10 @@
   --run-text: #03200d;
   --stop-bg: #dc2626;
   --stop-text: #ffffff;
+  /* carpetas madre del explorador (rellenas) y el «+» que crea carpetas; ver CARPETA en src/ui/temas/paletas.ts */
+  --carpeta: #f6c445;
+  --carpeta-borde: #dba52a;
+  --carpeta-mas: #ffd23f;
   --radius: 8px;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
   --mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -88,6 +92,10 @@
     --run-text: #ffffff;
     --stop-bg: #c81e1e;
     --stop-text: #ffffff;
+    /* carpetas madre del explorador (rellenas) y el «+» que crea carpetas */
+    --carpeta: #f6c445;
+    --carpeta-borde: #8a6200;
+    --carpeta-mas: #8a6200;
   }
 }
 
@@ -133,6 +141,10 @@
   --run-text: #ffffff;
   --stop-bg: #c81e1e;
   --stop-text: #ffffff;
+  /* carpetas madre del explorador (rellenas) y el «+» que crea carpetas */
+  --carpeta: #f6c445;
+  --carpeta-borde: #8a6200;
+  --carpeta-mas: #8a6200;
 }
 
 * { box-sizing: border-box; }

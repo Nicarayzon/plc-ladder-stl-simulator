@@ -239,6 +239,10 @@
 .ex-block { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border-radius: 6px; cursor: pointer; font-size: 12px; user-select: none; }
 .ex-block:hover { background: var(--proy-hover); }
 .ex-block.cur { background: var(--proy-sel); }
+/* el bloque abierto (OB1, FC1…) destaca: nombre en negrita con el color de los nombres de proyecto (blanco en las
+   oscuras, casi negro en las claras) y la etiqueta OB/FC rellena del color del tema */
+.ex-block.cur .mono { color: var(--proy-nombre); font-weight: 700; }
+.ex-block.cur .ex-bicon { background: var(--accent); color: var(--accent-text); }
 .ex-bicon { font-size: 8.5px; font-weight: 800; padding: 1px 3px; border-radius: 3px; background: var(--bg-elev3); color: var(--text-dim); }
 .ex-desc { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ex-create { margin: 4px 0 0 4px; }
@@ -404,3 +408,100 @@
 /* botón «¿Tabla de variables?» de la franja de abajo: si no cabe, solo el icono (el título lo explica) */
 .wb-bottom { container-type: inline-size; }
 @container (max-width: 620px) { .guia-vat-txt { display: none; } }
+
+/* ── Ventana «Nuevo proyecto»: proyecto vacío o importar los ejercicios de un proyecto de clase (0.30.0) ── */
+.imp { display: flex; flex-direction: column; }
+.imp-tarjeta { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg-elev2); }
+.imp-tarjeta h4 { display: flex; align-items: center; gap: 7px; font-size: 13.5px; margin: 0 0 4px; }
+.imp-tarjeta h4 svg { color: var(--accent); }
+.imp-tarjeta p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; }
+.imp-nombre .input { flex: 1; }
+.imp-msg { font-size: 12px; margin-top: 6px; }
+.imp-o { display: flex; align-items: center; gap: 10px; margin: 10px 0; color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.imp-o::before, .imp-o::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
+.imp-zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 18px; border: 2px dashed var(--border-strong); border-radius: 10px; text-align: center; color: var(--text-dim); transition: background 0.12s, border-color 0.12s; }
+.imp-zona.encima { border-color: var(--accent); background: var(--accent-bg); }
+.imp-zona-icono { color: var(--accent); }
+.imp-zona-texto { font-size: 13px; font-weight: 600; color: var(--text); }
+.imp-zona-botones { margin-top: 2px; }
+.imp-tarjeta .imp-local { display: flex; align-items: center; gap: 5px; margin: 8px 0 0; font-size: 11.5px; }
+.imp-girando { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--accent); animation: imp-girar 0.8s linear infinite; }
+@keyframes imp-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .imp-girando { animation-duration: 2.4s; } }
+.imp-res { display: grid; grid-template-columns: minmax(280px, 390px) minmax(0, 1fr); gap: 14px; height: min(62vh, 560px); }
+.imp-lista { display: flex; flex-direction: column; min-height: 0; }
+.imp-carpeta { display: flex; align-items: center; gap: 6px; padding: 2px; color: var(--text-dim); }
+.imp-carpeta .input { flex: 1; min-width: 0; font-weight: 600; }
+.imp-carpeta-icono { flex: none; color: var(--accent); }
+.imp-encontrados { display: flex; align-items: center; gap: 4px; margin: 8px 0 6px; font-size: 12px; }
+.imp-progs { flex: 1; overflow-y: auto; margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--border); }
+.imp-prog { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+.imp-prog:hover { background: var(--bg-hover); }
+.imp-prog.sel { background: var(--accent-bg); box-shadow: inset 0 0 0 1px var(--accent); }
+.imp-prog.fuera .imp-prog-texto, .imp-prog.fuera .imp-prog-icono { opacity: 0.5; }
+.imp-prog-icono { flex: none; color: var(--accent); }
+.imp-prog-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.imp-prog-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.imp-prog-info { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 11px; }
+.imp-estado { display: flex; flex: none; align-items: center; gap: 6px; font-size: 11.5px; }
+.imp-avisos { display: inline-flex; align-items: center; gap: 2px; color: var(--warn); }
+.imp-mal { color: var(--err); font-weight: 600; }
+.imp-bien { display: inline-flex; color: var(--ok); }
+.imp-vista { min-width: 0; overflow: auto; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.imp-vista-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+.imp-vista-nombre { font-size: 14px; font-weight: 700; }
+.imp-notas { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.imp-nota { display: flex; align-items: flex-start; gap: 6px; padding: 5px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.imp-nota.mal { background: var(--err-bg); color: var(--err); }
+.imp-nota svg { flex: none; margin-top: 2px; }
+.imp-bloque h5 { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.imp-bloque-titulo { color: var(--text-dim); font-weight: 500; }
+.imp-lenguaje { margin-left: auto; padding: 1px 7px; border-radius: 99px; background: var(--accent-bg); color: var(--accent); font-size: 11px; font-weight: 500; white-space: nowrap; }
+.imp-seg { margin: 0 0 10px; }
+.imp-seg-titulo { margin-bottom: 2px; color: var(--text-dim); font-size: 11.5px; font-weight: 600; }
+.imp-seg-com { margin-bottom: 3px; font-size: 12px; white-space: pre-wrap; }
+/* Hardware de la carpeta madre: primera fila, directa (sin «Equipo(1)»), con un icono de chip bien visible */
+.ex-hw { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 18px; border-radius: 6px; cursor: pointer; user-select: none; color: var(--text); }
+.ex-hw:hover { background: var(--proy-hover); }
+/* sin fondo propio (se probó una caja teñida del acento y no le gustó al usuario): destaca por la letra, más gruesa */
+.ex-hw .ex-hw-nombre { font-weight: 800; color: var(--proy-nombre); }
+.ex-hw .ex-desc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ex-hw-icono { flex: none; }
+.ex-hw-icono .hw-cuerpo { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 70%, #000000); stroke-width: 1.3; }
+.ex-hw-icono .hw-patas { stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; fill: none; }
+/* núcleo oscuro sobre los acentos vivos de las oscuras; claro sobre los acentos oscuros de las claras */
+.ex-hw-icono .hw-nucleo { fill: color-mix(in srgb, var(--accent) 18%, #0b0f17); stroke: color-mix(in srgb, var(--accent) 55%, #000000); stroke-width: 1; }
+:root[data-theme='light'] .ex-hw-icono .hw-nucleo { fill: #eef6ff; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .ex-hw-icono .hw-nucleo { fill: #eef6ff; } }
+.ex-hw-icono .hw-marca { fill: var(--accent-text); }
+/* carpetas del explorador (ejercicios importados) */
+.ex-grupo { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 6px; border-radius: 6px; cursor: pointer; user-select: none; color: var(--text-dim); }
+.ex-grupo:hover { background: var(--proy-hover); color: var(--text); }
+.ex-grupo .ex-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--proy-nombre); font-weight: 700; }
+.ex-grupo .ex-grupo-icono { flex: none; color: var(--accent); }
+.ex-grupo-n { flex: none; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--accent-bg); color: var(--accent); font-size: 10.5px; font-weight: 600; text-align: center; }
+.ex-grupo-items { margin-left: 11px; padding-left: 4px; border-left: 1px solid var(--border); }
+/* «Nuevo» de la cabecera: «+» y una carpeta (crea una carpeta madre) */
+.explorer-head .ex-nuevo { gap: 4px; padding: 0 4px; }
+/* con la carpeta, el botón es más ancho: un poco menos de hueco para que «PROYECTOS» siga cabiendo (210 px) */
+.explorer-head { gap: 2px; padding-left: 9px; }
+.ex-nuevo-iconos { display: inline-flex; align-items: center; }
+/* Colores de los «+» del explorador (los pidió el usuario): el de «Nuevo» (crea una carpeta) va del color de las
+   carpetas madre, y el de cada carpeta madre (crea un proyecto), en blanco.
+   Las carpetas madre (las del explorador, la de «Nuevo» y las de la ventana de crear o importar) van rellenas, del
+   color de su tema (--carpeta: amarillo, u otro donde el amarillo se confundiría; ver CARPETA en paletas.ts); las de
+   los proyectos no cambian. Contraste comprobado en todas las paletas en tests/core/temas.test.ts */
+.ex-nuevo-mas { color: var(--carpeta-mas); }
+:root .carpeta-madre { color: var(--carpeta-borde); fill: var(--carpeta); }
+/* «+» de cada carpeta madre: crea otro proyecto dentro. Siempre a la vista y con el color del tema, para que no se
+   confunda con el «+» de cada proyecto (que crea bloques y solo sale al pasar el ratón) */
+.ex-grupo .ex-grupo-add { flex: none; width: 22px; height: 22px; border-radius: 6px; border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: var(--accent-bg); color: #ffffff; box-shadow: none; }
+.explorer .ex-grupo .ex-grupo-add:hover:not(:disabled) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 40%, var(--accent-bg)); }
+/* en las claras, el fondo del acento es claro: el «+» blanco va sobre el acento oscurecido */
+:root[data-theme='light'] .ex-grupo .ex-grupo-add { border-color: transparent; background: color-mix(in srgb, var(--accent) 85%, #000000); }
+:root[data-theme='light'] .explorer .ex-grupo .ex-grupo-add:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 70%, #000000); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .ex-grupo .ex-grupo-add { border-color: transparent; background: color-mix(in srgb, var(--accent) 85%, #000000); }
+  :root:not([data-theme]) .explorer .ex-grupo .ex-grupo-add:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 70%, #000000); }
+}
+.ex-grupo-items > .ex-create { margin: 4px 0 4px 8px; }

@@ -172,7 +172,7 @@ La **marca de ciclo** es un byte de marcas que escribe la propia CPU: cada uno d
 
 **Cómo se activa**:
 - En la CPU real: *Propiedades de la CPU → Ciclo/marca de ciclo*. Se marca la casilla, se elige el byte (por ejemplo, MB100) y se carga la configuración del hardware.
-- En el simulador, igual: en el explorador, **Equipo(1) ▸ Hardware** (doble clic; el botón **Hardware** de la barra es un atajo) → doble clic en la **CPU** → pestaña *Ciclo/Marca de ciclo*. Se marca la casilla, se escribe el byte y se pulsa *Aceptar*. Después, *Equipo ▸ Guardar y compilar* y *Sistema de destino ▸ Cargar en módulo*, que pide pasar la CPU a STOP. Hasta que se carga, la CPU sigue con la configuración anterior.
+- En el simulador, igual: en el explorador, **Hardware**, la primera fila de la carpeta del proyecto (doble clic; el botón **Hardware** de la barra es un atajo; es el mismo para todos los proyectos de la carpeta) → doble clic en la **CPU** → pestaña *Ciclo/Marca de ciclo*. Se marca la casilla, se escribe el byte y se pulsa *Aceptar*. Después, *Equipo ▸ Guardar y compilar* y *Sistema de destino ▸ Cargar en módulo*, que pide pasar la CPU a STOP. Hasta que se carga, la CPU sigue con la configuración anterior.
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|---|

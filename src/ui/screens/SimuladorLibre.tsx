@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useProjects, type Proyecto } from '../../store/projects';
+import { nombreLibreEn, useProjects, type Proyecto } from '../../store/projects';
 import { Workbench } from '../workbench/Workbench';
 import { useWorkbenchSim } from '../workbench/useWorkbenchSim';
 import { useSenalesVentana, type SenalesVentana } from '../workbench/SenalesVentana';
@@ -20,13 +20,15 @@ import type { HwPedido } from '../workbench/HwConfig';
 import { useGuiaCiclo } from '../workbench/guiaCicloEstado';
 import { useGuiaVat } from '../workbench/guiaVatEstado';
 import { go } from '../router';
+import { abrirNuevoProyecto } from '../importar/NuevoProyecto';
+import type { ProgramaImportado } from '../../core/importar/proyecto';
 import { T } from '../../i18n';
 
 const BLOCK_DESC: Record<string, string> = T.libre.descBloque;
 
 /** `guia`: se llega desde la Ayuda (#/simulador/guia-ciclo o #/simulador/guia-vat) para empezar una guía paso a paso */
 export function SimuladorLibre({ guia }: { guia?: string }) {
-  const { proyectos, actual, crear, setActual } = useProjects();
+  const { proyectos, actual, crear, setActual, carpetas } = useProjects();
   useEffect(() => {
     if (guia === 'guia-ciclo') useGuiaCiclo.getState().empezar();
     else if (guia === 'guia-vat') useGuiaVat.getState().empezar();
@@ -35,7 +37,7 @@ export function SimuladorLibre({ guia }: { guia?: string }) {
   }, [guia]);
   const [block, setBlock] = useState('OB1');
   useEffect(() => {
-    if (!proyectos.length) crear(T.libre.proyectoN(1), { ...emptyProgram(), nemotecnia: useSettings.getState().nemotecnia }, emptyWbState());
+    if (!proyectos.length) crear(T.libre.proyectoN(1), { ...emptyProgram(), nemotecnia: useSettings.getState().nemotecnia }, emptyWbState(), carpetas[0] ?? T.libre.carpetaPorDefecto);
     else if (!actual || !proyectos.some((p) => p.id === actual)) setActual(proyectos[0].id);
   }, [proyectos.length, actual]); // eslint-disable-line react-hooks/exhaustive-deps
   const proj = proyectos.find((p) => p.id === actual);
@@ -77,12 +79,27 @@ function newProjectProgram(): Programa {
   return { nemotecnia: useSettings.getState().nemotecnia, simbolos: [], bloques: [] };
 }
 
+/** Icono del hardware del explorador: un chip (cuerpo del color del tema, patitas a los cuatro lados y su núcleo) */
+function IconoHardware() {
+  return (
+    <svg className="ex-hw-icono" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path className="hw-patas" d="M9 2.2v3M12 2.2v3M15 2.2v3M9 18.8v3M12 18.8v3M15 18.8v3M2.2 9h3M2.2 12h3M2.2 15h3M18.8 9h3M18.8 12h3M18.8 15h3" />
+      <rect className="hw-cuerpo" x="5" y="5" width="14" height="14" rx="2.4" />
+      <rect className="hw-nucleo" x="8.6" y="8.6" width="6.8" height="6.8" rx="1.2" />
+      <circle className="hw-marca" cx="7.4" cy="7.4" r="0.95" />
+    </svg>
+  );
+}
+
 function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onCollapse }: {
   width: number; block: string; onOpen: (id: string, block: string) => void; onOpenVat: (id: string, vat: string) => void;
   onOpenHw: (id: string) => void; onBiblioteca: () => void; onCollapse: () => void;
 }) {
-  const { proyectos, actual, crear, actualizar, borrar } = useProjects();
+  const { proyectos, actual, crear, crearVarios, actualizar, borrar, crearCarpeta, renombrarCarpeta, borrarCarpeta, carpetas: guardadas, hardware, mover: moverProyecto } = useProjects();
   const [menu, setMenu] = useState<{ x: number; y: number; items: MenuItem[] } | null>(null);
+  /** Carpetas madre, en el orden del explorador (también las vacías; y, por si acaso, las de proyectos que no estén en la lista) */
+  const carpetas = [...new Set([...guardadas, ...proyectos.map((p) => p.carpeta).filter((c): c is string => !!c)])];
+  const carpetaActual = proyectos.find((p) => p.id === actual)?.carpeta;
   const [closed, setClosed] = useState<Set<string>>(new Set());
   /** Carpetas «Equipo» y «Bloques» plegadas (`<proyecto>:equipo`, `<proyecto>:bloques`); se recuerdan */
   const [plegadas, setPlegadas] = useState(leerPlegadas);
@@ -92,6 +109,9 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
     try { localStorage.setItem(PLEGADAS_KEY, JSON.stringify([...n])); } catch { /* sin almacenamiento */ }
     return n;
   });
+  const desplegar = (k: string) => { if (plegadas.has(k)) plegar(k); };
+  // al abrir un proyecto (también desde otra pantalla), su carpeta se despliega para que se vea
+  useEffect(() => { if (carpetaActual) desplegar(`grupo:${carpetaActual}`); }, [actual]); // eslint-disable-line react-hooks/exhaustive-deps
   /** Proyecto sobre el que se arrastra un bloque de la biblioteca */
   const [soltar, setSoltar] = useState<string | null>(null);
   const dnd = (p: Proyecto) => ({
@@ -115,20 +135,78 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
     return id ? [{ label: T.biblioteca.pegar(conEspacio(BIBLIOTECA[id].bloque), id), hint: 'Ctrl+V', onClick: () => copiarAlProyecto(p.id, id) }] : [];
   };
 
-  const nombreLibre = (base: string) => {
-    const usados = new Set(proyectos.map((p) => p.nombre));
-    if (!usados.has(base)) return base;
-    for (let i = 2; ; i++) if (!usados.has(`${base} (${i})`)) return `${base} (${i})`;
-  };
-  const validarNombre = (actualNombre?: string) => (v: string) =>
-    proyectos.some((p) => p.nombre.trim().toLowerCase() === v.trim().toLowerCase() && p.nombre !== actualNombre) ? T.libre.yaHayProyecto : null;
+  // los nombres de los proyectos no se repiten dentro de la misma carpeta
+  const nombresEn = (carpeta?: string, salvo?: string) => proyectos.filter((p) => (p.carpeta ?? '') === (carpeta ?? '') && p.id !== salvo).map((p) => p.nombre);
+  const nombreLibre = (base: string, carpeta?: string) => nombreLibreEn(base, nombresEn(carpeta));
+  const validarNombre = (actualNombre?: string, carpeta?: string) => (v: string) =>
+    nombresEn(carpeta).some((n) => n.trim().toLowerCase() === v.trim().toLowerCase() && n !== actualNombre) ? T.libre.yaHayProyecto : null;
 
-  const nuevoProyecto = async () => {
-    const nombre = await askText({ title: T.libre.nuevoProyectoTitulo, label: T.libre.nombreCarpeta, value: nombreLibre(T.libre.proyectoN(proyectos.length + 1)), ok: T.libre.crear, validate: validarNombre() });
-    if (!nombre) return;
-    const id = crear(nombre, newProjectProgram(), emptyWbState());
+  const validarCarpeta = (actualNombre?: string) => (v: string) =>
+    carpetas.some((c) => c !== actualNombre && c.trim().toLowerCase() === v.trim().toLowerCase()) ? T.libre.yaHayCarpeta : null;
+
+  /** Carpeta madre nueva con su primer proyecto («Proyecto 1») */
+  const crearCarpetaNueva = (nombre: string) => {
+    crearCarpeta(nombre);
+    const id = crear(T.libre.proyectoN(1), newProjectProgram(), emptyWbState(), nombre);
+    desplegar(`grupo:${nombre}`);
     onOpen(id, 'OB1');
   };
+  /** «+» de una carpeta: otro proyecto dentro, con el nombre ya puesto (Intro y listo) */
+  const nuevoProyectoEn = async (carpeta: string) => {
+    const n = proyectos.filter((p) => p.carpeta === carpeta).length;
+    const nombre = await askText({ title: T.libre.nuevoProyectoEn(carpeta), label: T.libre.nombreProyecto, value: nombreLibre(T.libre.proyectoN(n + 1), carpeta), ok: T.libre.crear, validate: validarNombre(undefined, carpeta) });
+    if (!nombre) return;
+    const id = crear(nombre, newProjectProgram(), emptyWbState(), carpeta);
+    desplegar(`grupo:${carpeta}`);
+    onOpen(id, 'OB1');
+  };
+  /** Los programas importados, cada uno como un proyecto, dentro de su carpeta */
+  const importarEjercicios = (carpeta: string, programas: ProgramaImportado[]) => {
+    const usados: string[] = [];
+    const ids = crearVarios(programas.map((x) => {
+      const nombre = nombreLibreEn(x.nombre, usados);
+      usados.push(nombre);
+      return { nombre, programa: x.programa, wb: emptyWbState() };
+    }), carpeta);
+    desplegar(`grupo:${carpeta}`);
+    if (ids.length) onOpen(ids[0], 'OB1');
+    toast(T.importar.importados(ids.length, carpeta));
+  };
+  /** Ventana «Nueva carpeta»: carpeta madre con su primer proyecto, o importar ejercicios de clase */
+  const nuevaCarpeta = () => abrirNuevoProyecto({
+    nombreSugerido: nombreLibreEn(T.libre.carpetaN(carpetas.length + 1), carpetas), validarNombre: validarCarpeta(), carpetas,
+    onCrear: crearCarpetaNueva, onImportar: importarEjercicios,
+  });
+  /** Mueve un proyecto a otra carpeta, cambiándole el nombre si allí ya hay uno igual */
+  const mover = (p: Proyecto, carpeta: string) => {
+    moverProyecto(p.id, carpeta, nombreLibreEn(p.nombre, nombresEn(carpeta, p.id)));
+    if (p.id === actual) desplegar(`grupo:${carpeta}`);
+  };
+  /** El hardware es de la carpeta madre: se abre en el proyecto abierto si es de esa carpeta (si no, en el primero) */
+  const abrirHwCarpeta = (carpeta: string) => {
+    const dentro = proyectos.filter((p) => p.carpeta === carpeta);
+    const p = dentro.find((x) => x.id === actual) ?? dentro[0];
+    if (!p) { toast(T.libre.hwSinProyectos); return; }
+    onOpenHw(p.id);
+  };
+  /** Lo que se enseña junto a «Hardware»: sin cargar, o la marca de ciclo que usa la CPU */
+  const estadoHw = (carpeta: string) => {
+    const hw = { nemotecnia: 'de' as const, simbolos: [], bloques: [], ...hardware[carpeta] };
+    const b = clockByteOf(hw);
+    return hwSinCargar(hw) ? T.libre.hwSinCargar : b !== null ? T.libre.hwCiclo(b) : '';
+  };
+
+  const menuCarpeta = (nombre: string, dentro: Proyecto[]): MenuItem[] => [
+    { label: T.libre.nuevoProyectoMenu, onClick: () => void nuevoProyectoEn(nombre) },
+    { label: T.libre.renombrarCarpeta, onClick: async () => {
+      const n = await askText({ title: T.libre.renombrarCarpetaTitulo, label: T.libre.nombreDeCarpeta, value: nombre, validate: validarCarpeta(nombre) });
+      if (!n || n === nombre) return;
+      if (plegadas.has(`grupo:${nombre}`)) { plegar(`grupo:${nombre}`); plegar(`grupo:${n}`); }
+      renombrarCarpeta(nombre, n);
+    } },
+    { sep: true, label: '' },
+    { label: T.libre.borrarCarpeta(dentro.length), onClick: () => { if (confirm(T.libre.confirmarBorrarCarpeta(nombre, dentro.length))) borrarCarpeta(nombre); } },
+  ];
 
   const crearBloque = (p: Proyecto, nombre: string) => {
     actualizar(p.id, { programa: ops.addBlock(p.programa, nombre) });
@@ -162,8 +240,9 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
       { label: T.libre.crearOb100, disabled: nombres.includes('OB100'), onClick: () => crearBloque(p, 'OB100') },
       { label: T.libre.crearVat(nextVat(p.wb)), onClick: () => crearVat(p) },
       { sep: true, label: '' },
-      { label: T.libre.renombrar, onClick: async () => { const n = await askText({ title: T.libre.renombrarProyecto, label: T.libre.nombreProyecto, value: p.nombre, validate: validarNombre(p.nombre) }); if (n) actualizar(p.id, { nombre: n }); } },
-      { label: T.libre.duplicar, onClick: () => { const id = crear(nombreLibre(T.libre.copia(p.nombre)), structuredClone(p.programa), structuredClone(p.wb)); onOpen(id, 'OB1'); } },
+      { label: T.libre.renombrar, onClick: async () => { const n = await askText({ title: T.libre.renombrarProyecto, label: T.libre.nombreProyecto, value: p.nombre, validate: validarNombre(p.nombre, p.carpeta) }); if (n) actualizar(p.id, { nombre: n }); } },
+      { label: T.libre.duplicar, onClick: () => { const id = crear(nombreLibre(T.libre.copia(p.nombre), p.carpeta), structuredClone(p.programa), structuredClone(p.wb), p.carpeta); onOpen(id, 'OB1'); } },
+      ...(carpetas.some((c) => c !== p.carpeta) ? [{ label: T.libre.moverA, items: carpetas.filter((c) => c !== p.carpeta).map((c) => ({ label: c, onClick: () => mover(p, c) })) }] : []),
       { label: T.libre.exportarJson, onClick: () => downloadText(`${p.nombre}.json`, JSON.stringify({ formato: 'automatizacion-proyecto-v1', nombre: p.nombre, programa: p.programa, wb: p.wb }, null, 2), 'application/json') },
       { label: T.libre.exportarAwl, onClick: () => downloadText(`${p.nombre}.awl`, exportAwlSource(p.programa)) },
       { sep: true, label: '' },
@@ -212,17 +291,19 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
     { label: T.biblioteca.abrir, onClick: onBiblioteca },
   ];
 
+  // lo que se importa suelto (.json, .awl) va a la carpeta del proyecto abierto
   const menuGeneral: MenuItem[] = [
-    { label: T.libre.nuevoProyectoMenu, onClick: nuevoProyecto },
+    { label: T.libre.nuevaCarpetaMenu, onClick: nuevaCarpeta },
     { label: T.biblioteca.abrir, onClick: onBiblioteca },
     { sep: true, label: '' },
+    { label: T.libre.importarClase, onClick: nuevaCarpeta },
     { label: T.libre.importarJson, onClick: async () => {
       const txt = await pickFile('.json,application/json');
       if (!txt) return;
       try {
         const d = JSON.parse(txt);
         if (!d.programa?.bloques) throw new Error(T.libre.noEsProyecto);
-        const id = crear(nombreLibre(d.nombre ?? T.libre.importado), migrarHwCargado(migrarHw(d.programa)), migrarVat(d.wb ?? emptyWbState()));
+        const id = crear(nombreLibre(d.nombre ?? T.libre.importado, carpetaActual), migrarHwCargado(migrarHw(d.programa)), migrarVat(d.wb ?? emptyWbState()), carpetaActual);
         onOpen(id, 'OB1');
         toast(T.libre.proyectoImportado);
       } catch (e) { toast(T.libre.noSePudoImportar((e as Error).message)); }
@@ -230,8 +311,115 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
     { label: T.libre.importarAwl, onClick: async () => {
       const txt = await pickFile('.awl,.AWL,.txt');
       if (!txt) return;
-      try { const id = crear(nombreLibre(T.libre.fuenteImportada), importAwlSource(txt), emptyWbState()); onOpen(id, 'OB1'); toast(T.libre.fuenteImportadaAviso); } catch (e) { toast(T.libre.noSePudoImportar((e as Error).message)); }
+      try { const id = crear(nombreLibre(T.libre.fuenteImportada, carpetaActual), importAwlSource(txt), emptyWbState(), carpetaActual); onOpen(id, 'OB1'); toast(T.libre.fuenteImportadaAviso); } catch (e) { toast(T.libre.noSePudoImportar((e as Error).message)); }
     } },
+  ];
+
+  /** Un proyecto del explorador con su árbol (Equipo ▸ Hardware, Bloques) */
+  const fila = (p: Proyecto) => {
+    const isCur = p.id === actual;
+    const expanded = isCur && !closed.has(p.id);
+    const bloques = p.programa.bloques.map((b) => normBlockName(b.nombre));
+    return (
+      <div key={p.id}>
+        <div className={`ex-folder ${isCur ? 'cur' : ''}`} role="button" tabIndex={0} data-guia={isCur ? 'proyecto' : undefined}
+          onClick={() => { if (!isCur) onOpen(p.id, bloques[0] ?? 'OB1'); else setClosed((c) => { const n = new Set(c); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); return n; }); }}
+          onKeyDown={(e) => { if (e.key === 'Enter') onOpen(p.id, bloques[0] ?? 'OB1'); }}
+          onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuProyecto(p) }); }}
+          title={p.nombre}>
+          <Icon name={expanded ? 'down' : 'right'} size={12} />
+          <Icon name="folder" size={17} stroke={2.1} className="ex-carpeta" />
+          <span className="ex-name">{p.nombre}</span>
+          <button className="btn small ghost icon ex-add" title={T.libre.crearBloqueTitulo} aria-label={T.libre.crearBloque}
+            onClick={(e) => { e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, items: menuProyecto(p).slice(0, 4) }); }}><Icon name="plus" size={12} /></button>
+        </div>
+        {expanded && (
+          <div className="ex-blocks">
+            {/* Bloques: OB, FC, bloques de biblioteca y tablas de variables. Aquí se sueltan los bloques de la biblioteca */}
+            <div className={`ex-sub ${soltar === p.id ? 'soltar' : ''}`} role="button" tabIndex={0} aria-expanded={!plegadas.has(`${p.id}:bloques`)} data-guia="bloques"
+              title={soltar === p.id ? T.biblioteca.soltar : undefined}
+              onClick={() => plegar(`${p.id}:bloques`)}
+              onKeyDown={(e) => { if (e.key === 'Enter') plegar(`${p.id}:bloques`); else pegarTecla(p)(e); }}
+              onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuCarpetaBloques(p) }); }} {...dnd(p)}>
+              <Icon name={plegadas.has(`${p.id}:bloques`) ? 'right' : 'down'} size={11} />
+              <Icon name="folder" size={14} className="ex-sub-icono" />
+              <span className="ex-sub-name">{T.libre.carpetaBloques}</span>
+            </div>
+            {!plegadas.has(`${p.id}:bloques`) && (
+              <div className={`ex-sub-items ${soltar === p.id ? 'soltar' : ''}`} {...dnd(p)}>
+                {bloques.map((b) => {
+                  const lib = p.programa.bloques.find((x) => normBlockName(x.nombre) === b)?.biblioteca;
+                  return (
+                    <div key={b} className={`ex-block ${isCur && b === block ? 'cur' : ''}`} role="button" tabIndex={0} title={lib ? T.biblioteca.protegido(lib) : undefined}
+                      onClick={() => onOpen(p.id, b)} onKeyDown={(e) => { if (e.key === 'Enter') onOpen(p.id, b); else pegarTecla(p)(e); }}
+                      onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuBloque(p, b) }); }}>
+                      <span className="ex-bicon">{b.startsWith('OB') ? 'OB' : 'FC'}</span>
+                      <span className="mono">{b}</span>
+                      {lib && <Icon name="lock" size={11} className="ex-lock" />}
+                      {lib ? <span className="faint ex-desc mono">{lib}</span> : BLOCK_DESC[b] && <span className="faint ex-desc">{BLOCK_DESC[b]}</span>}
+                    </div>
+                  );
+                })}
+                {(p.wb.vats ?? []).map((v, i) => (
+                  <div key={`vat:${v.nombre}`} className="ex-block" role="button" tabIndex={0} title={T.libre.vatTitulo(v.nombre)} data-guia={i === 0 ? 'vat-fila' : undefined}
+                    onClick={() => onOpenVat(p.id, v.nombre)} onKeyDown={(e) => { if (e.key === 'Enter') onOpenVat(p.id, v.nombre); }}
+                    onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuVat(p, v.nombre) }); }}>
+                    <span className="ex-bicon">VAT</span>
+                    <span className="mono">{v.nombre}</span>
+                    <span className="faint ex-desc">{T.libre.tablaDeVariables}</span>
+                  </div>
+                ))}
+                {!bloques.includes('OB1') && (
+                  <button className="btn small ex-create" onClick={() => crearBloque(p, 'OB1')}><Icon name="plus" size={12} />{T.libre.crearOb1Boton}</button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  /** Una carpeta madre: se pliega y se despliega, su «+» crea un proyecto dentro y tiene su menú */
+  const grupo = (nombre: string, dentro: Proyecto[]) => {
+    const k = `grupo:${nombre}`;
+    const abierta = !plegadas.has(k);
+    const conActual = nombre === carpetaActual;
+    return (
+      <div key={k}>
+        <div className={`ex-grupo ${conActual ? 'con-actual' : ''}`} role="button" tabIndex={0} aria-expanded={abierta} title={`${nombre} · ${T.libre.carpetaProyectos(dentro.length)}`}
+          data-guia={conActual && !abierta ? 'carpeta' : undefined}
+          onClick={() => plegar(k)} onKeyDown={(e) => { if (e.key === 'Enter') plegar(k); }}
+          onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuCarpeta(nombre, dentro) }); }}>
+          <Icon name={abierta ? 'down' : 'right'} size={12} />
+          <Icon name={abierta ? 'carpetaAbierta' : 'folder'} size={17} stroke={2.1} className="ex-grupo-icono carpeta-madre" />
+          <span className="ex-name">{nombre}</span>
+          <span className="ex-grupo-n">{dentro.length}</span>
+          <button className="btn small icon ex-grupo-add" title={T.libre.nuevoProyectoEn(nombre)} aria-label={T.libre.nuevoProyectoEn(nombre)}
+            onClick={(e) => { e.stopPropagation(); void nuevoProyectoEn(nombre); }}><Icon name="plus" size={14} stroke={2.8} /></button>
+        </div>
+        {abierta && (
+          <div className="ex-grupo-items">
+            {/* Hardware: la primera fila de la carpeta madre, para todos sus proyectos (doble clic, como siempre) */}
+            <div className="ex-hw" role="button" tabIndex={0} title={T.libre.hardwareTitulo} data-guia={conActual ? 'hw-fila' : undefined}
+              onDoubleClick={() => abrirHwCarpeta(nombre)} onKeyDown={(e) => { if (e.key === 'Enter') abrirHwCarpeta(nombre); }}
+              onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: [{ label: T.libre.abrirHardware, onClick: () => abrirHwCarpeta(nombre) }] }); }}>
+              <IconoHardware />
+              <span className="ex-hw-nombre">{T.libre.hardware}</span>
+              <span className="faint ex-desc">{estadoHw(nombre)}</span>
+            </div>
+            {dentro.map(fila)}
+            {!dentro.length && <button className="btn small ex-create" onClick={() => void nuevoProyectoEn(nombre)}><Icon name="plus" size={12} />{T.libre.crearProyectoBoton}</button>}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  /** Las carpetas madre en su orden, cada una con sus proyectos (y, por si llegara alguno suelto, al final) */
+  const lista = () => [
+    ...carpetas.map((c) => grupo(c, proyectos.filter((p) => p.carpeta === c))),
+    ...proyectos.filter((p) => !p.carpeta).map(fila),
   ];
 
   return (
@@ -239,94 +427,16 @@ function Explorer({ width, block, onOpen, onOpenVat, onOpenHw, onBiblioteca, onC
       <div className="explorer-head">
         <span>{T.libre.proyectos}</span>
         <span className="spacer" />
-        <button className="btn small" onClick={nuevoProyecto} title={T.libre.nuevoTitulo} aria-label={T.libre.nuevo}><Icon name="plus" size={13} /><span className="ex-nuevo-txt">{T.libre.nuevo}</span></button>
+        <button className="btn small ex-nuevo" onClick={nuevaCarpeta} title={T.libre.nuevoTitulo} aria-label={T.libre.nuevo}>
+          <span className="ex-nuevo-iconos"><Icon name="plus" size={11} stroke={2.8} className="ex-nuevo-mas" /><Icon name="folder" size={15} stroke={2.1} className="ex-nuevo-carpeta carpeta-madre" /></span>
+          <span className="ex-nuevo-txt">{T.libre.nuevo}</span>
+        </button>
         <button className="btn small ghost icon" onClick={onBiblioteca} title={T.biblioteca.abrir} aria-label={T.biblioteca.titulo}><Icon name="book" size={14} /></button>
         <button className="btn small ghost icon" onClick={(e) => setMenu({ x: e.clientX, y: e.clientY, items: menuGeneral })} aria-label={T.libre.masOpciones}><Icon name="dots" size={14} /></button>
         <button className="btn small ghost icon" onClick={onCollapse} title={T.libre.ocultarExplorador} aria-label={T.libre.ocultarExplorador}><Icon name="left" size={14} /></button>
       </div>
       <div className="explorer-list">
-        {proyectos.map((p) => {
-          const isCur = p.id === actual;
-          const expanded = isCur && !closed.has(p.id);
-          const bloques = p.programa.bloques.map((b) => normBlockName(b.nombre));
-          return (
-            <div key={p.id}>
-              <div className={`ex-folder ${isCur ? 'cur' : ''}`} role="button" tabIndex={0} data-guia={isCur ? 'proyecto' : undefined}
-                onClick={() => { if (!isCur) onOpen(p.id, bloques[0] ?? 'OB1'); else setClosed((c) => { const n = new Set(c); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); return n; }); }}
-                onKeyDown={(e) => { if (e.key === 'Enter') onOpen(p.id, bloques[0] ?? 'OB1'); }}
-                onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuProyecto(p) }); }}
-                title={p.nombre}>
-                <Icon name={expanded ? 'down' : 'right'} size={12} />
-                <Icon name="folder" size={17} stroke={2.1} className="ex-carpeta" />
-                <span className="ex-name">{p.nombre}</span>
-                <button className="btn small ghost icon ex-add" title={T.libre.crearBloqueTitulo} aria-label={T.libre.crearBloque}
-                  onClick={(e) => { e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, items: menuProyecto(p).slice(0, 4) }); }}><Icon name="plus" size={12} /></button>
-              </div>
-              {expanded && (
-                <div className="ex-blocks">
-                  {/* Equipo(1) ▸ Hardware */}
-                  <div className="ex-sub" role="button" tabIndex={0} aria-expanded={!plegadas.has(`${p.id}:equipo`)} data-guia="equipo"
-                    onClick={() => plegar(`${p.id}:equipo`)} onKeyDown={(e) => { if (e.key === 'Enter') plegar(`${p.id}:equipo`); }}
-                    onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: [{ label: T.libre.abrirHardware, onClick: () => onOpenHw(p.id) }] }); }}>
-                    <Icon name={plegadas.has(`${p.id}:equipo`) ? 'right' : 'down'} size={11} />
-                    <Icon name="cpu" size={14} className="ex-sub-icono" />
-                    <span className="ex-sub-name">{T.hw.equipo}</span>
-                  </div>
-                  {!plegadas.has(`${p.id}:equipo`) && (
-                    <div className="ex-sub-items">
-                      <div className="ex-block ex-hw" role="button" tabIndex={0} title={T.libre.hardwareTitulo} data-guia="hw-fila"
-                        onDoubleClick={() => onOpenHw(p.id)} onKeyDown={(e) => { if (e.key === 'Enter') onOpenHw(p.id); }}
-                        onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: [{ label: T.libre.abrirObjeto, onClick: () => onOpenHw(p.id) }] }); }}>
-                        <span className="ex-bicon">HW</span>
-                        <span>{T.libre.hardware}</span>
-                        <span className="faint ex-desc">{hwSinCargar(p.programa) ? T.libre.hwSinCargar : clockByteOf(p.programa) !== null ? T.libre.hwCiclo(clockByteOf(p.programa)!) : ''}</span>
-                      </div>
-                    </div>
-                  )}
-                  {/* Bloques: OB, FC, bloques de biblioteca y tablas de variables. Aquí se sueltan los bloques de la biblioteca */}
-                  <div className={`ex-sub ${soltar === p.id ? 'soltar' : ''}`} role="button" tabIndex={0} aria-expanded={!plegadas.has(`${p.id}:bloques`)} data-guia="bloques"
-                    title={soltar === p.id ? T.biblioteca.soltar : undefined}
-                    onClick={() => plegar(`${p.id}:bloques`)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') plegar(`${p.id}:bloques`); else pegarTecla(p)(e); }}
-                    onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuCarpetaBloques(p) }); }} {...dnd(p)}>
-                    <Icon name={plegadas.has(`${p.id}:bloques`) ? 'right' : 'down'} size={11} />
-                    <Icon name="folder" size={14} className="ex-sub-icono" />
-                    <span className="ex-sub-name">{T.libre.carpetaBloques}</span>
-                  </div>
-                  {!plegadas.has(`${p.id}:bloques`) && (
-                    <div className={`ex-sub-items ${soltar === p.id ? 'soltar' : ''}`} {...dnd(p)}>
-                      {bloques.map((b) => {
-                        const lib = p.programa.bloques.find((x) => normBlockName(x.nombre) === b)?.biblioteca;
-                        return (
-                          <div key={b} className={`ex-block ${isCur && b === block ? 'cur' : ''}`} role="button" tabIndex={0} title={lib ? T.biblioteca.protegido(lib) : undefined}
-                            onClick={() => onOpen(p.id, b)} onKeyDown={(e) => { if (e.key === 'Enter') onOpen(p.id, b); else pegarTecla(p)(e); }}
-                            onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuBloque(p, b) }); }}>
-                            <span className="ex-bicon">{b.startsWith('OB') ? 'OB' : 'FC'}</span>
-                            <span className="mono">{b}</span>
-                            {lib && <Icon name="lock" size={11} className="ex-lock" />}
-                            {lib ? <span className="faint ex-desc mono">{lib}</span> : BLOCK_DESC[b] && <span className="faint ex-desc">{BLOCK_DESC[b]}</span>}
-                          </div>
-                        );
-                      })}
-                      {(p.wb.vats ?? []).map((v, i) => (
-                        <div key={`vat:${v.nombre}`} className="ex-block" role="button" tabIndex={0} title={T.libre.vatTitulo(v.nombre)} data-guia={i === 0 ? 'vat-fila' : undefined}
-                          onClick={() => onOpenVat(p.id, v.nombre)} onKeyDown={(e) => { if (e.key === 'Enter') onOpenVat(p.id, v.nombre); }}
-                          onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, items: menuVat(p, v.nombre) }); }}>
-                          <span className="ex-bicon">VAT</span>
-                          <span className="mono">{v.nombre}</span>
-                          <span className="faint ex-desc">{T.libre.tablaDeVariables}</span>
-                        </div>
-                      ))}
-                      {!bloques.includes('OB1') && (
-                        <button className="btn small ex-create" onClick={() => crearBloque(p, 'OB1')}><Icon name="plus" size={12} />{T.libre.crearOb1Boton}</button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {lista()}
       </div>
       <div className="explorer-foot faint">{T.libre.pie}</div>
       {menu && <ContextMenu x={menu.x} y={menu.y} items={menu.items} onClose={() => setMenu(null)} />}
@@ -338,12 +448,20 @@ function ProjectWorkbench({ proj, block, onBlock, explorerHidden, onShowExplorer
   proj: Proyecto; block: string; onBlock: (b: string) => void; explorerHidden: boolean; onShowExplorer: () => void; senales: SenalesVentana;
   vatPedida: { nombre: string; n: number } | null; onVatAtendida: () => void; hwPedido: HwPedido | null; onHwAtendido: () => void;
 }) {
-  const { actualizar } = useProjects();
+  const { actualizar, fijarHwCarpeta } = useProjects();
   const id = proj.id;
+  /** Cambios del programa; si cambia el hardware (guardar o cargar), es el de toda la carpeta madre */
+  const cambiar = (p: Programa) => {
+    actualizar(id, { programa: p });
+    const antes = proj.programa;
+    if (proj.carpeta && (JSON.stringify(p.hw) !== JSON.stringify(antes.hw) || JSON.stringify(p.hwCargado) !== JSON.stringify(antes.hwCargado))) {
+      fijarHwCarpeta(proj.carpeta, { hw: p.hw, hwCargado: p.hwCargado });
+    }
+  };
   const sim = useWorkbenchSim(id, proj.programa, proj.wb);
   sim.defaultTipo = 'INT';
   return (
-    <Workbench sim={sim} programa={proj.programa} onChange={(p) => actualizar(id, { programa: p })}
+    <Workbench sim={sim} programa={proj.programa} onChange={cambiar}
       wbState={proj.wb} onWbState={(wb) => actualizar(id, { wb })} ioVariant="switches" layoutKey="libre" hardware senales={{ ...senales, nombre: proj.nombre }}
       block={block} onBlock={onBlock} vatVentanas proyecto={proj.nombre} vatPedida={vatPedida} onVatAtendida={onVatAtendida} hwPedido={hwPedido} onHwAtendido={onHwAtendido}
       title={(

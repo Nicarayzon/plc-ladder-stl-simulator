@@ -200,7 +200,8 @@ export const en: Textos = {
   },
 
   probar: {
-    guardado: 'Saved in the free simulator',
+    guardado: 'Saved in the free simulator, in the “Examples” folder',
+    carpeta: 'Examples',
     guardarComo: 'Save as a program',
     abrirTitulo: 'Open the code in the simulator',
     probarEnSimulador: 'Try it in the simulator',
@@ -221,7 +222,9 @@ export const en: Textos = {
 
 ## Projects (free simulator)
 
-The project explorer is on the left of the free simulator. **“New”** creates a project (a folder) with the name you choose. Inside it there are two folders: **Station(1)**, with the CPU **Hardware**, and **Blocks**, where you create **OB1** and, if you need them, OB100, FCs and variable tables. Right-click a project to rename, duplicate, export or delete it; right-click a block to delete or rename it. The ‹ arrow hides the explorer.
+The project explorer is on the left of the free simulator. Projects are kept in **folders** (parent folders): **“New”** creates a folder with the name you choose and, inside it, its first project (“Project 1”). The **folder's “+”** creates another project in it. The first row of each folder is its **Hardware** (the CPU and its clock memory): it is configured once for the folder and applies to all its projects. Each project contains its **Blocks** folder, where you create **OB1** and, if you need them, OB100, FCs and variable tables. Right-click a folder to create a project in it, rename it or delete it; a project, to rename, duplicate, move to another folder, export or delete it; a block, to delete or rename it. The ‹ arrow hides the explorer.
+
+**Import class exercises:** in the **“New”** window, drag the project folder (the one with the .s7p file) or the .zip with the archived project, or choose them with its buttons. The app reads its blocks (whether written in LAD, FBD or STL), converts them to STL and shows you the folder it will create, with one project for each program: you choose its name and which programs go in, and see a preview of each one. Everything happens on your computer. FBs, data blocks and variable tables are not imported, and anything unrecognised is kept as a comment (“???”). The folder stays in the explorer like any other.
 
 ## Hardware and clock memory
 
@@ -229,7 +232,7 @@ The clock memory is enabled in the hardware configuration, as on the real CPU:
 
 **[▶ Guide me step by step](#/simulador/guia-ciclo)**: at each step the app shows where to click, with a pulsing outline and a bubble that explains what to do, and moves on by itself. The guide also opens with the **Hardware** button of the toolbar (if the clock memory is not downloaded to the CPU yet) and with the notice in the status strip when the program reads a memory bit it never writes; then it also tells you which byte to use.
 
-1. In the explorer, open **Station(1)** and **double-click Hardware** (or press the **Hardware** button of the toolbar, next to RUN/STOP/MRES, which is a shortcut). The rack opens with the power supply, the CPU and its integrated I/O.
+1. In the explorer, **double-click Hardware**, the first row of your project's folder (or press the **Hardware** button of the toolbar, next to RUN/STOP/MRES, which is a shortcut). The rack opens with the power supply, the CPU and its integrated I/O. The hardware is the same for all projects in the folder.
 2. **Double-click the CPU** (slot 2), or right-click → *Object Properties…*.
 3. On the **Cycle/Clock Memory** tab, tick **Clock memory**, type the **memory byte** (for example, 100) and press **OK**.
 4. **Station ▸ Save and Compile** (Ctrl+S).
@@ -339,7 +342,8 @@ The app is not signed by Apple. If macOS does not let you open it the first time
     descBloque: { OB1: 'cyclic program', OB100: 'startup' } as Record<string, string>,
     carpetaBloques: 'Blocks',
     hardware: 'Hardware',
-    hardwareTitulo: 'Double-click: open the hardware configuration (CPU, clock memory)',
+    hardwareTitulo: 'Double-click: open the hardware configuration (CPU, clock memory), the same for all projects in this folder',
+    hwSinProyectos: 'Create a project in this folder to configure its hardware',
     abrirHardware: 'Open Hardware',
     abrirObjeto: 'Open Object',
     hwSinCargar: 'not downloaded',
@@ -391,7 +395,7 @@ The app is not signed by Apple. If macOS does not let you open it the first time
     importarAwl: 'Import STL source (.awl)…',
     fuenteImportadaAviso: 'Source imported',
     proyectos: 'Projects',
-    nuevoTitulo: 'Create a new project (folder)',
+    nuevoTitulo: 'Create a new folder or import class exercises',
     nuevo: 'New',
     masOpciones: 'More options',
     ocultarExplorador: 'Hide the explorer',
@@ -403,6 +407,73 @@ The app is not signed by Apple. If macOS does not let you open it the first time
     pie: 'Right-click a folder or a block for more options.',
     mostrarExplorador: 'Show the project explorer',
     mostrarProyectos: 'Show projects',
+    importarClase: 'Import class exercises…',
+    renombrarCarpeta: 'Rename folder…',
+    renombrarCarpetaTitulo: 'Rename folder',
+    nombreDeCarpeta: 'Folder name:',
+    yaHayCarpeta: 'There is already a folder with that name',
+    borrarCarpeta: (n: number) => (n === 0 ? 'Delete the folder' : n === 1 ? 'Delete the folder and its project' : `Delete the folder and its ${n} projects`),
+    confirmarBorrarCarpeta: (c: string, n: number) => (n === 0 ? `Delete the folder “${c}”?` : `Delete the folder “${c}” and ${n === 1 ? 'its project' : `its ${n} projects`}? This cannot be undone.`),
+    moverA: 'Move to folder',
+    carpetaPorDefecto: 'My projects',
+    carpetaN: (n: number) => `Folder ${n}`,
+    nuevaCarpetaTitulo: 'New folder',
+    nuevaCarpetaMenu: 'New folder…',
+    nuevoProyectoEn: (c: string) => `Create a project in “${c}”`,
+    crearProyectoBoton: 'Create project',
+    carpetaProyectos: (n: number) => (n === 1 ? '1 project' : `${n} projects`),
+  },
+
+  /** Window of the explorer's “+” button: empty project or import the exercises of a class project */
+  importar: {
+    vacioTitulo: 'New folder',
+    vacioTexto: 'A folder for your projects. Its first one, “Project 1”, is created inside; the folder\'s “+” adds more.',
+    o: 'or',
+    titulo: 'Import class exercises',
+    texto: 'Drag the project folder (the one with the .s7p file) or the .zip with the archived project. The app converts its blocks to STL and creates a folder with one project for each program.',
+    soltar: 'Drag the project folder or its .zip here',
+    soltarYa: 'Drop to read the project',
+    elegirCarpeta: 'Choose folder…',
+    elegirZip: 'Choose .zip…',
+    local: 'Everything happens on your computer: nothing is sent to the internet.',
+    leyendo: 'Reading the project and converting its blocks…',
+    otro: 'Choose another',
+    carpeta: 'Folder',
+    encontrados: (n: number) => (n === 1 ? '1 program found. Tick the ones you want to import:' : `${n} programs found. Tick the ones you want to import:`),
+    todos: 'All',
+    ninguno: 'None',
+    vistaPrevia: 'Preview',
+    sinCodigo: 'This program is empty.',
+    vacio: 'empty',
+    instr: (n: number) => `${n} instr.`,
+    listo: 'Ready to simulate',
+    errores: (n: number) => (n === 1 ? '1 compile error' : `${n} compile errors`),
+    escritoEn: (l: string) => `written in ${l}`,
+    lenguajes: { AWL: 'STL', KOP: 'LAD', FUP: 'FBD' } as Record<string, string>,
+    omitido: 'not imported',
+    importar: (n: number) => (n === 1 ? 'Import 1 project' : `Import ${n} projects`),
+    importados: (n: number, c: string) => (n === 1 ? `1 project imported into “${c}”` : `${n} projects imported into “${c}”`),
+    carpetaPorDefecto: 'Class exercises',
+    parametro: (n: number) => `parameter ${n}`,
+    desconocida: (codigo: string) => `??? ${codigo}: unrecognised instruction`,
+    error: {
+      'sin-proyecto': 'No project found. Drag the whole project folder (the one with the .s7p file and the hrs and ombstx folders) or its .zip.',
+      'solo-s7p': 'You dropped only the .s7p file: drag the whole folder that contains it.',
+      'zip-cifrado': 'The .zip has a password: unzip it and drag the folder.',
+      'zip-no-valido': 'The app cannot read this .zip: unzip it and drag the folder.',
+      demasiados: 'Too many files: drag only the project folder.',
+      'sin-programas': 'The project has no programs.',
+    } as Record<string, string>,
+    errorLectura: (m: string) => `The project could not be read: ${m}`,
+    aviso: {
+      fb: (n: number) => `FB ${n}: the app does not simulate FBs yet, so it is not imported`,
+      ob: (b: string) => `${b} is imported, but the simulator only runs OB1 and OB100`,
+      otros: (l: string) => `Not imported: ${l} (data blocks and variable tables)`,
+      desconocidas: (n: number) => (n === 1 ? '1 unrecognised instruction: kept as a comment (“???”)' : `${n} unrecognised instructions: kept as comments (“???”)`),
+      parametros: (b: string) => `${b} is called with parameters that could not be translated: check the call`,
+      ilegible: (m: string) => `Could not be read: ${m}`,
+      sinOb1: 'It has no OB1: an empty one is added',
+    },
   },
 
   wb: {
@@ -700,9 +771,9 @@ The app is not signed by Apple. If macOS does not let you open it the first time
     hecho: 'Done!',
     saltar: 'Skip the guide',
     cerrar: 'Close',
-    hwFila: '**Double-click Hardware**, inside **Station(1)**, in the project explorer.',
-    equipo: 'Click **Station(1)** to expand it: the **Hardware** is inside.',
+    hwFila: '**Double-click Hardware**: it is the first row of your project\'s folder in the explorer.',
     proyecto: 'Click your project folder to open it.',
+    carpeta: 'Click the folder that contains your project to expand it.',
     explorador: 'Click here to show the **project explorer**.',
     cpu: '**Double-click the Compact CPU** (slot 2) to open its properties.',
     pestana: 'Open the **Cycle/Clock Memory** tab.',

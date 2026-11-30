@@ -50,6 +50,9 @@ const P: Record<string, string> = {
   enchufe: 'M2 12h5M7 8h5a4 4 0 0 1 0 8H7zM16 10h6M16 14h6',
   nuevo: 'M14 3H5v18h14V8zM14 3v5h5',
   abrir: 'M3 19V5h6l2 2h8v3M3 19l3-9h15l-3 9z',
+  // carpeta abierta con las dos partes cerradas, para poder rellenarla (las carpetas madre en los temas claros);
+  // con solo el contorno se ve igual que «abrir»
+  carpetaAbierta: 'M3 19V5h6l2 2h8v3H6zM3 19l3-9h15l-3 9z',
   imprimir: 'M6 9V3h12v6M6 17H4v-8h16v8h-2M6 13h12v8H6z',
   cortar: 'M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
   pegar: 'M9 3h6v4H9zM9 5H5v16h14V5h-4',

@@ -200,7 +200,8 @@ export const de: Textos = {
   },
 
   probar: {
-    guardado: 'Im freien Simulator gespeichert',
+    guardado: 'Im freien Simulator gespeichert, im Ordner „Beispiele“',
+    carpeta: 'Beispiele',
     guardarComo: 'Als Programm speichern',
     abrirTitulo: 'Den Code im Simulator öffnen',
     probarEnSimulador: 'Im Simulator ausprobieren',
@@ -221,7 +222,9 @@ export const de: Textos = {
 
 ## Projekte (freier Simulator)
 
-Links im freien Simulator ist der Projekt-Explorer. **„Neu“** legt ein Projekt (einen Ordner) mit dem Namen deiner Wahl an. Darin gibt es zwei Ordner: **Station(1)** mit der **Hardware** der CPU und **Bausteine**, wo du den **OB1** und bei Bedarf den OB100, FCs und Variablentabellen erstellst. Mit Rechtsklick auf ein Projekt kannst du es umbenennen, duplizieren, exportieren oder löschen; mit Rechtsklick auf einen Baustein löschst oder benennst du ihn um. Der Pfeil ‹ blendet den Explorer aus.
+Links im freien Simulator ist der Projekt-Explorer. Die Projekte liegen in **Ordnern** (übergeordneten Ordnern): **„Neu“** legt einen Ordner mit dem Namen deiner Wahl an und darin sein erstes Projekt („Projekt 1“). Mit dem **„+“ des Ordners** legst du darin ein weiteres Projekt an. Die erste Zeile jedes Ordners ist seine **Hardware** (die CPU und ihr Taktmerker): Sie wird einmal für den Ordner konfiguriert und gilt für alle seine Projekte. Jedes Projekt enthält seinen Ordner **Bausteine**, wo du den **OB1** und bei Bedarf den OB100, FCs und Variablentabellen erstellst. Mit Rechtsklick auf einen Ordner kannst du darin ein Projekt anlegen, ihn umbenennen oder löschen; auf ein Projekt, es umbenennen, duplizieren, in einen anderen Ordner verschieben, exportieren oder löschen; auf einen Baustein, ihn löschen oder umbenennen. Der Pfeil ‹ blendet den Explorer aus.
+
+**Übungen aus dem Unterricht importieren:** Zieh im Fenster **„Neu“** den Projektordner (den mit der .s7p-Datei) oder die .zip mit dem archivierten Projekt hinein, oder wähle sie mit seinen Schaltflächen. Die App liest seine Bausteine (egal ob in KOP, FUP oder AWL geschrieben), wandelt sie in AWL um und zeigt dir den Ordner, den sie anlegt, mit einem Projekt pro Programm: Du wählst seinen Namen und welche Programme hineinkommen und siehst von jedem eine Vorschau. Alles passiert auf deinem Rechner. FBs, Datenbausteine und Variablentabellen werden nicht importiert, und was nicht erkannt wird, bleibt als Kommentar („???“). Der Ordner bleibt im Explorer wie alle anderen.
 
 ## Hardware und Taktmerker
 
@@ -229,7 +232,7 @@ Der Taktmerker wird in der Hardwarekonfiguration aktiviert, wie bei der echten C
 
 **[▶ Schritt für Schritt anleiten](#/simulador/guia-ciclo)**: Bei jedem Schritt zeigt die App mit einem pulsierenden Rahmen, wo du klicken musst, eine Sprechblase erklärt, was zu tun ist, und es geht von selbst weiter. Die Anleitung öffnet sich auch mit der Schaltfläche **Hardware** in der Leiste (wenn der Taktmerker noch nicht in die CPU geladen ist) und mit dem Hinweis in der Statusleiste, wenn das Programm einen Merker abfragt, den es nie schreibt; dann sagt sie dir auch, welches Byte du eintragen sollst.
 
-1. Öffne im Explorer **Station(1)** und mach einen **Doppelklick auf Hardware** (oder drück die Schaltfläche **Hardware** in der Leiste neben RUN/STOP/MRES, eine Abkürzung). Es öffnet sich der Baugruppenträger mit Stromversorgung, CPU und ihrer integrierten E/A.
+1. Mach im Explorer einen **Doppelklick auf Hardware**, die erste Zeile des Ordners deines Projekts (oder drück die Schaltfläche **Hardware** in der Leiste neben RUN/STOP/MRES, eine Abkürzung). Es öffnet sich der Baugruppenträger mit Stromversorgung, CPU und ihrer integrierten E/A. Die Hardware gilt für alle Projekte des Ordners.
 2. **Doppelklick auf die CPU** (Steckplatz 2) oder Rechtsklick → *Objekteigenschaften…*.
 3. Setz im Register **Zyklus/Taktmerker** das Häkchen bei **Taktmerker**, gib das **Merkerbyte** ein (zum Beispiel 100) und drück **OK**.
 4. **Station ▸ Speichern und übersetzen** (Strg+S).
@@ -339,7 +342,8 @@ Die App ist nicht von Apple signiert. Wenn macOS sie beim ersten Mal nicht öffn
     descBloque: { OB1: 'zyklisches Programm', OB100: 'Anlauf' } as Record<string, string>,
     carpetaBloques: 'Bausteine',
     hardware: 'Hardware',
-    hardwareTitulo: 'Doppelklick: Hardwarekonfiguration öffnen (CPU, Taktmerker)',
+    hardwareTitulo: 'Doppelklick: Hardwarekonfiguration öffnen (CPU, Taktmerker), dieselbe für alle Projekte dieses Ordners',
+    hwSinProyectos: 'Lege in diesem Ordner ein Projekt an, um seine Hardware zu konfigurieren',
     abrirHardware: 'Hardware öffnen',
     abrirObjeto: 'Objekt öffnen',
     hwSinCargar: 'nicht geladen',
@@ -391,7 +395,7 @@ Die App ist nicht von Apple signiert. Wenn macOS sie beim ersten Mal nicht öffn
     importarAwl: 'AWL-Quelle importieren (.awl)…',
     fuenteImportadaAviso: 'Quelle importiert',
     proyectos: 'Projekte',
-    nuevoTitulo: 'Neues Projekt (Ordner) anlegen',
+    nuevoTitulo: 'Neuen Ordner anlegen oder Übungen aus dem Unterricht importieren',
     nuevo: 'Neu',
     masOpciones: 'Weitere Optionen',
     ocultarExplorador: 'Explorer ausblenden',
@@ -403,6 +407,73 @@ Die App ist nicht von Apple signiert. Wenn macOS sie beim ersten Mal nicht öffn
     pie: 'Rechtsklick auf einen Ordner oder Baustein für weitere Optionen.',
     mostrarExplorador: 'Projekt-Explorer einblenden',
     mostrarProyectos: 'Projekte einblenden',
+    importarClase: 'Übungen aus dem Unterricht importieren…',
+    renombrarCarpeta: 'Ordner umbenennen…',
+    renombrarCarpetaTitulo: 'Ordner umbenennen',
+    nombreDeCarpeta: 'Name des Ordners:',
+    yaHayCarpeta: 'Es gibt schon einen Ordner mit diesem Namen',
+    borrarCarpeta: (n: number) => (n === 0 ? 'Ordner löschen' : n === 1 ? 'Ordner und sein Projekt löschen' : `Ordner und seine ${n} Projekte löschen`),
+    confirmarBorrarCarpeta: (c: string, n: number) => (n === 0 ? `Ordner „${c}“ löschen?` : `Ordner „${c}“ und ${n === 1 ? 'sein Projekt' : `seine ${n} Projekte`} löschen? Das lässt sich nicht rückgängig machen.`),
+    moverA: 'In Ordner verschieben',
+    carpetaPorDefecto: 'Meine Projekte',
+    carpetaN: (n: number) => `Ordner ${n}`,
+    nuevaCarpetaTitulo: 'Neuer Ordner',
+    nuevaCarpetaMenu: 'Neuer Ordner…',
+    nuevoProyectoEn: (c: string) => `Projekt in „${c}“ anlegen`,
+    crearProyectoBoton: 'Projekt anlegen',
+    carpetaProyectos: (n: number) => (n === 1 ? '1 Projekt' : `${n} Projekte`),
+  },
+
+  /** Fenster der Schaltfläche „+“ im Explorer: leeres Projekt oder die Übungen eines Projekts aus dem Unterricht importieren */
+  importar: {
+    vacioTitulo: 'Neuer Ordner',
+    vacioTexto: 'Ein Ordner für deine Projekte. Darin wird das erste angelegt, „Projekt 1“; mit dem „+“ des Ordners fügst du weitere hinzu.',
+    o: 'oder',
+    titulo: 'Übungen aus dem Unterricht importieren',
+    texto: 'Zieh den Projektordner (den mit der .s7p-Datei) oder die .zip mit dem archivierten Projekt hierher. Die App wandelt seine Bausteine in AWL um und legt einen Ordner mit einem Projekt pro Programm an.',
+    soltar: 'Projektordner oder seine .zip hierher ziehen',
+    soltarYa: 'Loslassen, um das Projekt zu lesen',
+    elegirCarpeta: 'Ordner wählen…',
+    elegirZip: '.zip wählen…',
+    local: 'Alles passiert auf deinem Rechner: Es wird nichts ins Internet geschickt.',
+    leyendo: 'Projekt wird gelesen und seine Bausteine umgewandelt…',
+    otro: 'Anderes wählen',
+    carpeta: 'Ordner',
+    encontrados: (n: number) => (n === 1 ? '1 Programm gefunden. Markiere die, die du importieren willst:' : `${n} Programme gefunden. Markiere die, die du importieren willst:`),
+    todos: 'Alle',
+    ninguno: 'Keine',
+    vistaPrevia: 'Vorschau',
+    sinCodigo: 'Dieses Programm ist leer.',
+    vacio: 'leer',
+    instr: (n: number) => `${n} Anw.`,
+    listo: 'Bereit zum Simulieren',
+    errores: (n: number) => (n === 1 ? '1 Übersetzungsfehler' : `${n} Übersetzungsfehler`),
+    escritoEn: (l: string) => `geschrieben in ${l}`,
+    lenguajes: { AWL: 'AWL', KOP: 'KOP', FUP: 'FUP' } as Record<string, string>,
+    omitido: 'wird nicht importiert',
+    importar: (n: number) => (n === 1 ? '1 Projekt importieren' : `${n} Projekte importieren`),
+    importados: (n: number, c: string) => (n === 1 ? `1 Projekt in „${c}“ importiert` : `${n} Projekte in „${c}“ importiert`),
+    carpetaPorDefecto: 'Übungen aus dem Unterricht',
+    parametro: (n: number) => `Parameter ${n}`,
+    desconocida: (codigo: string) => `??? ${codigo}: unbekannte Anweisung`,
+    error: {
+      'sin-proyecto': 'Kein Projekt gefunden. Zieh den ganzen Projektordner (den mit der .s7p-Datei und den Ordnern hrs und ombstx) oder seine .zip hierher.',
+      'solo-s7p': 'Du hast nur die .s7p-Datei losgelassen: Zieh den ganzen Ordner, in dem sie liegt.',
+      'zip-cifrado': 'Die .zip hat ein Passwort: Entpacke sie und zieh den Ordner hierher.',
+      'zip-no-valido': 'Die App kann diese .zip nicht lesen: Entpacke sie und zieh den Ordner hierher.',
+      demasiados: 'Zu viele Dateien: Zieh nur den Projektordner hierher.',
+      'sin-programas': 'Das Projekt hat kein Programm.',
+    } as Record<string, string>,
+    errorLectura: (m: string) => `Das Projekt konnte nicht gelesen werden: ${m}`,
+    aviso: {
+      fb: (n: number) => `FB ${n}: Die App simuliert noch keine FB, er wird nicht importiert`,
+      ob: (b: string) => `${b} wird importiert, aber der Simulator führt nur OB1 und OB100 aus`,
+      otros: (l: string) => `Nicht importiert: ${l} (Datenbausteine und Variablentabellen)`,
+      desconocidas: (n: number) => (n === 1 ? '1 unbekannte Anweisung: als Kommentar übernommen („???“)' : `${n} unbekannte Anweisungen: als Kommentar übernommen („???“)`),
+      parametros: (b: string) => `${b} wird mit Parametern aufgerufen, die nicht übersetzt werden konnten: Prüfe den Aufruf`,
+      ilegible: (m: string) => `Konnte nicht gelesen werden: ${m}`,
+      sinOb1: 'Kein OB1 vorhanden: Ein leerer wird angelegt',
+    },
   },
 
   wb: {
@@ -700,9 +771,9 @@ Die App ist nicht von Apple signiert. Wenn macOS sie beim ersten Mal nicht öffn
     hecho: 'Fertig!',
     saltar: 'Anleitung überspringen',
     cerrar: 'Schließen',
-    hwFila: '**Doppelklicke auf Hardware**, in **Station(1)** im Projekt-Explorer.',
-    equipo: 'Klappe **Station(1)** mit einem Klick auf: darin ist die **Hardware**.',
+    hwFila: '**Doppelklicke auf Hardware**: Es ist die erste Zeile des Ordners deines Projekts im Explorer.',
     proyecto: 'Öffne den Ordner deines Projekts mit einem Klick.',
+    carpeta: 'Klappe mit einem Klick den Ordner auf, in dem dein Projekt liegt.',
     explorador: 'Klicke hier, um den **Projekt-Explorer** einzublenden.',
     cpu: '**Doppelklicke auf die Kompakt-CPU** (Steckplatz 2), um ihre Eigenschaften zu öffnen.',
     pestana: 'Öffne die Registerkarte **Zyklus/Taktmerker**.',

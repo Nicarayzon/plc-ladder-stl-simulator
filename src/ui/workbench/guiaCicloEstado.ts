@@ -38,7 +38,7 @@ export const useGuiaCiclo = create<GuiaCiclo>((set) => ({
 
 /** Elementos que la guía puede señalar: cada uno lleva `data-guia="…"` en la interfaz */
 export type Objetivo =
-  | 'hw-fila' | 'equipo' | 'proyecto' | 'abrir-proyectos'
+  | 'hw-fila' | 'carpeta' | 'abrir-proyectos'
   | 'cpu-fila' | 'tab-ciclo' | 'check-ciclo' | 'byte-ciclo' | 'aceptar' | 'guardar' | 'cargar' | 'estado-hw';
 
 export const TOTAL_PASOS = 7;
@@ -64,8 +64,7 @@ export interface EstadoGuia {
 /** El Hardware del explorador y, si no se ve, lo que hay que abrir antes para verlo */
 const enExplorador = (texto: string): PasoGuia['objetivos'] => [
   { id: 'hw-fila', texto },
-  { id: 'equipo', texto: T.guia.equipo },
-  { id: 'proyecto', texto: T.guia.proyecto },
+  { id: 'carpeta', texto: T.guia.carpeta },
   { id: 'abrir-proyectos', texto: T.guia.explorador },
 ];
 

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marcaCiclo } from './hardware';
+import { nuevoProyecto } from './explorador';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 test('señales E/S: botón, ventana aparte, teclas y simulación con la principal minimizada', async () => {
@@ -18,9 +19,7 @@ test('señales E/S: botón, ventana aparte, teclas y simulación con la principa
   win.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
   await win.evaluate(() => { window.location.hash = '#/simulador'; });
   await win.waitForTimeout(800);
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Cintas');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'Cintas');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText('U E 124.0\n= A 124.0\nU M 0.5\n= A 124.7\n');

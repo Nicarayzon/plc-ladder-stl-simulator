@@ -26,6 +26,7 @@ export function ProgresoScreen() {
         const cur = useProjects.getState().proyectos;
         const ids = new Set(cur.map((p) => p.id));
         useProjects.setState({ proyectos: [...cur, ...d.proyectos.filter((p: Proyecto) => !ids.has(p.id)).map((p: Proyecto) => (p.programa ? { ...p, programa: migrarHwCargado(migrarHw(p.programa)) } : p))] });
+        useProjects.getState().normalizar();
       }
       toast('Copia importada');
     } catch (e) { toast(`No se pudo importar: ${(e as Error).message}`); }

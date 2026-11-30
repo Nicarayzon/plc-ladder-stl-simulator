@@ -22,7 +22,7 @@ export const useGuiaVat = create<GuiaVat>((set) => ({
 useGuiaCiclo.subscribe((s, antes) => { if (s.activa && !antes.activa) useGuiaVat.getState().terminar(); });
 
 export type ObjetivoVat =
-  | 'bloques' | 'proyecto' | 'abrir-proyectos' | 'vat-fila'
+  | 'bloques' | 'proyecto' | 'carpeta' | 'abrir-proyectos' | 'vat-fila'
   | 'insertar-objeto' | 'nueva-vat' | 'vat-gafas' | 'vat-operando' | 'vat-tabla';
 
 export const TOTAL_PASOS_VAT = 5;
@@ -62,6 +62,7 @@ export function pasoGuiaVat({ tabla, menuInsertar, menuVat, existente }: EstadoV
   // en el explorador; si no se ve lo que hay que pulsar, lo que hay que abrir antes
   const antes = [
     { id: 'proyecto' as const, texto: T.guia.proyecto },
+    { id: 'carpeta' as const, texto: T.guia.carpeta },
     { id: 'abrir-proyectos' as const, texto: T.guia.explorador },
   ];
   if (existente) return { n: 3, objetivos: [{ id: 'vat-fila', texto: T.guiaVat.abrir(existente) }, { id: 'bloques', texto: T.guiaVat.desplegar(existente) }, ...antes] };

@@ -6,7 +6,7 @@ import { Workbench } from '../workbench/Workbench';
 import { useWorkbenchSim } from '../workbench/useWorkbenchSim';
 import { emptyWbState, type WbState } from '../workbench/types';
 import { conBibliotecaUsada, programFromAwl, type Programa } from '../../core/program';
-import { useProjects } from '../../store/projects';
+import { nombreLibreEn, useProjects } from '../../store/projects';
 import { go } from '../router';
 import { T } from '../../i18n';
 
@@ -17,12 +17,18 @@ export function ProbarModal({ code, title, onClose, nemotecnia = 'de' }: { code:
   const [wb, setWb] = useState<WbState>(emptyWbState());
   const sim = useWorkbenchSim(`probar-${title}`, prog, wb);
   const crear = useProjects((s) => s.crear);
+  /** Los ejemplos guardados van a la carpeta madre «Ejemplos», sin repetir nombre dentro */
+  const guardar = () => {
+    const carpeta = T.probar.carpeta;
+    const usados = useProjects.getState().proyectos.filter((p) => p.carpeta === carpeta).map((p) => p.nombre);
+    crear(nombreLibreEn(title.slice(0, 40), usados), prog, wb, carpeta);
+  };
   return (
     <Modal title={title} onClose={onClose} width={Math.min(1400, window.innerWidth - 40)}>
       <div style={{ height: Math.min(820, window.innerHeight - 160), margin: '-14px -16px', display: 'flex' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <Workbench sim={sim} programa={prog} onChange={setProg} wbState={wb} onWbState={setWb}
-            extraToolbar={<button className="btn small" onClick={() => { crear(title.slice(0, 40), prog, wb); toast(T.probar.guardado); onClose(); go('simulador'); }}><Icon name="save" size={13} />{T.probar.guardarComo}</button>} />
+            extraToolbar={<button className="btn small" onClick={() => { guardar(); toast(T.probar.guardado); onClose(); go('simulador'); }}><Icon name="save" size={13} />{T.probar.guardarComo}</button>} />
         </div>
       </div>
     </Modal>

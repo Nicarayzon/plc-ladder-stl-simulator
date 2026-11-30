@@ -203,7 +203,8 @@ export const es = {
   },
 
   probar: {
-    guardado: 'Guardado en el simulador libre',
+    guardado: 'Guardado en el simulador libre, en la carpeta «Ejemplos»',
+    carpeta: 'Ejemplos',
     guardarComo: 'Guardar como programa',
     abrirTitulo: 'Abrir el código en el simulador',
     probarEnSimulador: 'Probar en el simulador',
@@ -225,7 +226,9 @@ export const es = {
 
 ## Proyectos (simulador libre)
 
-A la izquierda del simulador libre está el explorador de proyectos. **«Nuevo»** crea un proyecto (una carpeta) con el nombre que elijas. Dentro hay dos carpetas: **Equipo(1)**, con el **Hardware** de la CPU, y **Bloques**, donde creas el **OB1** y, si los necesitas, el OB100, las FC y las tablas de variables. Con clic derecho en un proyecto puedes renombrarlo, duplicarlo, exportarlo o borrarlo; con clic derecho en un bloque, borrarlo o renombrarlo. La flecha ‹ oculta el explorador.
+A la izquierda del simulador libre está el explorador de proyectos. Los proyectos se guardan en **carpetas** (carpetas madre): **«Nuevo»** crea una carpeta con el nombre que elijas y, dentro, su primer proyecto («Proyecto 1»). Con el **«+» de la carpeta** creas otro proyecto en ella. La primera fila de cada carpeta es su **Hardware** (la CPU y su marca de ciclo): se configura una vez para la carpeta y vale para todos sus proyectos. Cada proyecto tiene dentro su carpeta **Bloques**, donde creas el **OB1** y, si los necesitas, el OB100, las FC y las tablas de variables. Con clic derecho en una carpeta puedes crear un proyecto, renombrarla o borrarla; en un proyecto, renombrarlo, duplicarlo, moverlo a otra carpeta, exportarlo o borrarlo; en un bloque, borrarlo o renombrarlo. La flecha ‹ oculta el explorador.
+
+**Importar ejercicios de clase:** en la ventana de **«Nuevo»**, arrastra la carpeta del proyecto (la que tiene el archivo .s7p) o el .zip con el proyecto archivado, o elígelos con sus botones. La app lee sus bloques (da igual que estén escritos en KOP, FUP o AWL), los convierte a AWL y te enseña la carpeta que va a crear, con un proyecto por cada programa: eliges su nombre, qué programas entran y ves una vista previa de cada uno. Todo se hace en tu equipo. Los FB, los bloques de datos y las tablas de variables no se importan, y lo que no se reconoce queda como comentario («???»). La carpeta queda en el explorador como las demás.
 
 ## Hardware y marca de ciclo
 
@@ -233,7 +236,7 @@ La marca de ciclo se activa en la configuración del hardware, como en la CPU re
 
 **[▶ Guíame paso a paso](#/simulador/guia-ciclo)**: la app señala en cada paso dónde pulsar, con un contorno que parpadea y una burbuja que explica qué hacer, y avanza sola. La guía también se abre con el botón **Hardware** de la barra (si la marca de ciclo aún no está cargada en la CPU) y con el aviso de la franja de estado cuando el programa consulta una marca que nunca escribe; en ese caso te dice además qué byte poner.
 
-1. En el explorador, abre **Equipo(1)** y haz **doble clic en Hardware** (o pulsa el botón **Hardware** de la barra, junto a RUN/STOP/MRES, que es un atajo). Se abre el bastidor con la fuente, la CPU y sus E/S integradas.
+1. En el explorador, haz **doble clic en Hardware**, la primera fila de la carpeta de tu proyecto (o pulsa el botón **Hardware** de la barra, junto a RUN/STOP/MRES, que es un atajo). Se abre el bastidor con la fuente, la CPU y sus E/S integradas. El hardware es el mismo para todos los proyectos de la carpeta.
 2. **Doble clic en la CPU** (slot 2), o clic derecho → *Propiedades del objeto…*.
 3. En la pestaña **Ciclo/Marca de ciclo**, marca la casilla **Marca de ciclo**, escribe el **byte de marcas** (por ejemplo, 100) y pulsa **Aceptar**.
 4. **Equipo ▸ Guardar y compilar** (Ctrl+S).
@@ -343,7 +346,8 @@ La aplicación no está firmada por Apple. Si macOS no deja abrirla la primera v
     descBloque: { OB1: 'programa cíclico', OB100: 'arranque' } as Record<string, string>,
     carpetaBloques: 'Bloques',
     hardware: 'Hardware',
-    hardwareTitulo: 'Doble clic: abrir la configuración del hardware (CPU, marca de ciclo)',
+    hardwareTitulo: 'Doble clic: abrir la configuración del hardware (CPU, marca de ciclo), la misma para todos los proyectos de esta carpeta',
+    hwSinProyectos: 'Crea un proyecto en esta carpeta para configurar su hardware',
     abrirHardware: 'Abrir el Hardware',
     abrirObjeto: 'Abrir objeto',
     hwSinCargar: 'sin cargar',
@@ -395,7 +399,7 @@ La aplicación no está firmada por Apple. Si macOS no deja abrirla la primera v
     importarAwl: 'Importar fuente AWL (.awl)…',
     fuenteImportadaAviso: 'Fuente importada',
     proyectos: 'Proyectos',
-    nuevoTitulo: 'Crear un proyecto nuevo (carpeta)',
+    nuevoTitulo: 'Crear una carpeta nueva o importar ejercicios de clase',
     nuevo: 'Nuevo',
     masOpciones: 'Más opciones',
     ocultarExplorador: 'Ocultar el explorador',
@@ -407,6 +411,73 @@ La aplicación no está firmada por Apple. Si macOS no deja abrirla la primera v
     pie: 'Clic derecho en una carpeta o un bloque para más opciones.',
     mostrarExplorador: 'Mostrar el explorador de proyectos',
     mostrarProyectos: 'Mostrar proyectos',
+    importarClase: 'Importar ejercicios de clase…',
+    renombrarCarpeta: 'Renombrar la carpeta…',
+    renombrarCarpetaTitulo: 'Renombrar la carpeta',
+    nombreDeCarpeta: 'Nombre de la carpeta:',
+    yaHayCarpeta: 'Ya hay una carpeta con ese nombre',
+    borrarCarpeta: (n: number) => (n === 0 ? 'Borrar la carpeta' : n === 1 ? 'Borrar la carpeta y su proyecto' : `Borrar la carpeta y sus ${n} proyectos`),
+    confirmarBorrarCarpeta: (c: string, n: number) => (n === 0 ? `¿Borrar la carpeta «${c}»?` : `¿Borrar la carpeta «${c}» y ${n === 1 ? 'su proyecto' : `sus ${n} proyectos`}? No se puede deshacer.`),
+    moverA: 'Mover a la carpeta',
+    carpetaPorDefecto: 'Mis proyectos',
+    carpetaN: (n: number) => `Carpeta ${n}`,
+    nuevaCarpetaTitulo: 'Nueva carpeta',
+    nuevaCarpetaMenu: 'Nueva carpeta…',
+    nuevoProyectoEn: (c: string) => `Crear un proyecto en «${c}»`,
+    crearProyectoBoton: 'Crear proyecto',
+    carpetaProyectos: (n: number) => (n === 1 ? '1 proyecto' : `${n} proyectos`),
+  },
+
+  /** Ventana del botón «+» del explorador: proyecto vacío o importar los ejercicios de un proyecto de clase */
+  importar: {
+    vacioTitulo: 'Carpeta nueva',
+    vacioTexto: 'Una carpeta para tus proyectos. Dentro se crea el primero, «Proyecto 1»; con el «+» de la carpeta añades más.',
+    o: 'o',
+    titulo: 'Importar ejercicios de clase',
+    texto: 'Arrastra la carpeta del proyecto (la que tiene el archivo .s7p) o el .zip con el proyecto archivado. La app convierte sus bloques a AWL y crea una carpeta con un proyecto por cada programa.',
+    soltar: 'Arrastra aquí la carpeta del proyecto o su .zip',
+    soltarYa: 'Suelta para leer el proyecto',
+    elegirCarpeta: 'Elegir carpeta…',
+    elegirZip: 'Elegir .zip…',
+    local: 'Todo se hace en tu equipo: no se envía nada a internet.',
+    leyendo: 'Leyendo el proyecto y convirtiendo sus bloques…',
+    otro: 'Elegir otro',
+    carpeta: 'Carpeta',
+    encontrados: (n: number) => (n === 1 ? 'Se ha encontrado 1 programa. Marca los que quieras importar:' : `Se han encontrado ${n} programas. Marca los que quieras importar:`),
+    todos: 'Todos',
+    ninguno: 'Ninguno',
+    vistaPrevia: 'Vista previa',
+    sinCodigo: 'Este programa está vacío.',
+    vacio: 'vacío',
+    instr: (n: number) => `${n} instr.`,
+    listo: 'Listo para simular',
+    errores: (n: number) => (n === 1 ? '1 error al compilar' : `${n} errores al compilar`),
+    escritoEn: (l: string) => `escrito en ${l}`,
+    lenguajes: { AWL: 'AWL', KOP: 'KOP', FUP: 'FUP' } as Record<string, string>,
+    omitido: 'no se importa',
+    importar: (n: number) => (n === 1 ? 'Importar 1 proyecto' : `Importar ${n} proyectos`),
+    importados: (n: number, c: string) => (n === 1 ? `1 proyecto importado en «${c}»` : `${n} proyectos importados en «${c}»`),
+    carpetaPorDefecto: 'Ejercicios de clase',
+    parametro: (n: number) => `parámetro ${n}`,
+    desconocida: (codigo: string) => `??? ${codigo}: instrucción no reconocida`,
+    error: {
+      'sin-proyecto': 'No se ha encontrado ningún proyecto. Arrastra la carpeta completa del proyecto (la que tiene el archivo .s7p y las carpetas hrs y ombstx) o su .zip.',
+      'solo-s7p': 'Has soltado solo el archivo .s7p: arrastra la carpeta entera que lo contiene.',
+      'zip-cifrado': 'El .zip tiene contraseña: descomprímelo y arrastra la carpeta.',
+      'zip-no-valido': 'La app no puede leer este .zip: descomprímelo y arrastra la carpeta.',
+      demasiados: 'Hay demasiados archivos: arrastra solo la carpeta del proyecto.',
+      'sin-programas': 'El proyecto no tiene ningún programa.',
+    } as Record<string, string>,
+    errorLectura: (m: string) => `No se ha podido leer el proyecto: ${m}`,
+    aviso: {
+      fb: (n: number) => `FB ${n}: la app todavía no simula FB y no se importa`,
+      ob: (b: string) => `${b} se importa, pero el simulador solo ejecuta OB1 y OB100`,
+      otros: (l: string) => `No se importan ${l} (bloques de datos y tablas de variables)`,
+      desconocidas: (n: number) => (n === 1 ? '1 instrucción sin reconocer: va como comentario («???»)' : `${n} instrucciones sin reconocer: van como comentario («???»)`),
+      parametros: (b: string) => `${b} se llama con parámetros que no se han podido traducir: revisa la llamada`,
+      ilegible: (m: string) => `No se ha podido leer: ${m}`,
+      sinOb1: 'No tiene OB1: se añade uno vacío',
+    },
   },
 
   wb: {
@@ -705,9 +776,9 @@ La aplicación no está firmada por Apple. Si macOS no deja abrirla la primera v
     hecho: '¡Hecho!',
     saltar: 'Saltar la guía',
     cerrar: 'Cerrar',
-    hwFila: 'Haz **doble clic en Hardware**, dentro de **Equipo(1)**, en el explorador de proyectos.',
-    equipo: 'Despliega **Equipo(1)** con un clic: dentro está el **Hardware**.',
+    hwFila: 'Haz **doble clic en Hardware**: es la primera fila de la carpeta de tu proyecto, en el explorador.',
     proyecto: 'Abre la carpeta de tu proyecto con un clic.',
+    carpeta: 'Despliega con un clic la carpeta donde está tu proyecto.',
     explorador: 'Pulsa aquí para ver el **explorador de proyectos**.',
     cpu: 'Haz **doble clic en la CPU compacta** (slot 2) para abrir sus propiedades.',
     pestana: 'Abre la pestaña **Ciclo/Marca de ciclo**.',

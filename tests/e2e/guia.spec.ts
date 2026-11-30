@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nuevoProyecto } from './explorador';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 let app: ElectronApplication;
@@ -51,7 +52,7 @@ test('el aviso de la franja empieza la guía con el byte que usa el programa, y 
   await aviso.click();
   await enPaso(1, 'hw-fila');
   await expect(burbuja()).toContainText('doble clic en Hardware');
-  await win.locator('.ex-hw').dblclick();
+  await win.locator('.ex-hw[data-guia="hw-fila"]').dblclick();
   await enPaso(2, 'cpu-fila');
   await win.locator('.hwc-tabla tr', { hasText: 'CPU compacta' }).dblclick();
   await enPaso(3, 'tab-ciclo');
@@ -83,7 +84,7 @@ test('el aviso de la franja empieza la guía con el byte que usa el programa, y 
   await burbuja().locator('button', { hasText: 'Cerrar' }).click();
   await expect(burbuja()).toHaveCount(0);
   await win.locator('.vflot.hwc .vflot-head button[aria-label="Cerrar"]').click();
-  await expect(win.locator('.ex-hw')).toContainText('marca de ciclo MB 100');
+  await expect(win.locator('.ex-hw[data-guia="hw-fila"]')).toContainText('marca de ciclo MB 100');
 });
 
 test('el botón Hardware abre la ventana y la guía solo si la marca de ciclo no está cargada; se puede saltar', async () => {
@@ -93,9 +94,7 @@ test('el botón Hardware abre la ventana y la guía solo si la marca de ciclo no
   await expect(burbuja()).toHaveCount(0);
   await win.locator('.vflot.hwc .vflot-head button[aria-label="Cerrar"]').click();
   // proyecto nuevo, sin marca de ciclo: la ventana y la guía en el paso 2
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('Guía');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'Guía');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.wb-toolbar button', { hasText: 'Hardware' }).click();
   await enPaso(2, 'cpu-fila');
@@ -118,10 +117,10 @@ test('desde la Ayuda; con el explorador oculto, primero señala el botón que lo
   await expect(burbuja()).toContainText('explorador de proyectos');
   await win.locator('.abrir-proyectos').click();
   await enPaso(1, 'hw-fila');
-  // con Equipo(1) plegado, señala Equipo(1)
-  await win.locator('[data-guia="equipo"]').click();
-  await enPaso(1, 'equipo');
-  await win.locator('[data-guia="equipo"]').click();
+  // el hardware es de la carpeta madre: con la carpeta plegada, señala la carpeta
+  await win.locator('.ex-grupo.con-actual').click();
+  await enPaso(1, 'carpeta');
+  await win.locator('.ex-grupo.con-actual').click();
   await enPaso(1, 'hw-fila');
   await burbuja().locator('button[aria-label="Saltar la guía"]').click();
   await expect(burbuja()).toHaveCount(0);
@@ -144,9 +143,7 @@ async function enPasoVat(n: number, objetivo: string) {
 
 test('tabla de variables: el botón de abajo empieza la guía y señala el camino hasta ver los valores en vivo', async () => {
   // proyecto nuevo, sin tablas
-  await win.locator('.explorer-head button', { hasText: 'Nuevo' }).click();
-  await win.locator('.modal input').fill('VAT guía');
-  await win.locator('.modal button', { hasText: 'Crear' }).click();
+  await nuevoProyecto(win, 'VAT guía');
   await win.locator('.ex-create', { hasText: 'Crear OB1' }).click();
   await win.locator('.cm-content').first().click();
   await win.keyboard.insertText('      U     E 124.0\n      =     A 124.0');

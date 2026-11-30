@@ -61,7 +61,7 @@ export const useSettings = create<Settings>()(
     }),
     {
       name: 'automatizacion.v1.settings', version: 2, migrate: (st) => ({ ...(st as object), entradaClic: 'NA' }) as unknown as Settings,
-      // un tema que ya no existe (Ámbar retro, quitado en la 0.30.0) no se queda a medias: pasa a Café
+      // un tema que ya no existe (Ámbar retro, quitado en la 0.26.0) no se queda a medias: pasa a Café
       merge: (guardado, actual) => {
         const g = (guardado ?? {}) as Partial<Settings>;
         return { ...actual, ...g, theme: temaGuardado(g.theme) };

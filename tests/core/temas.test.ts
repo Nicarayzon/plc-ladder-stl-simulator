@@ -254,6 +254,45 @@ describe('paletas', () => {
     }
   });
 
+  it('explorador: el «+» de «Nuevo» (del color de las carpetas) y el «+» blanco de cada carpeta madre (proyecto) se ven en todos los temas', () => {
+    const css = fs.readFileSync(path.resolve(HERE, '../../src/styles/workbench.css'), 'utf-8');
+    expect(css).toContain('.ex-nuevo-mas { color: var(--carpeta-mas); }');
+    expect(css).toContain(".ex-grupo .ex-grupo-add { flex: none; width: 22px; height: 22px; border-radius: 6px; border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: var(--accent-bg); color: #ffffff;");
+    expect(css).toContain(":root[data-theme='light'] .ex-grupo .ex-grupo-add { border-color: transparent; background: color-mix(in srgb, var(--accent) 85%, #000000); }");
+    for (const { id, base, c } of PALETAS) {
+      // el «+» de «Nuevo» sobre su botón (--bg-elev2)
+      expect(contraste(c['carpeta-mas'], c['bg-elev2']), `${id} «+» de Nuevo / botón`).toBeGreaterThanOrEqual(3);
+      // el blanco sobre el fondo del acento (oscuras) o sobre el acento oscurecido un 15 % (claras)
+      const fondo = base === 'dark' ? c['accent-bg'] : mezclar(c.accent, '#000000', 0.15);
+      expect(contraste('#ffffff', fondo), `${id} blanco / botón`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('el Hardware de la carpeta madre: su chip (del color del acento) se ve sobre el explorador en todos los temas', () => {
+    const css = fs.readFileSync(path.resolve(HERE, '../../src/styles/workbench.css'), 'utf-8');
+    expect(css).toContain('.ex-hw-icono .hw-cuerpo { fill: var(--accent);');
+    expect(css).toContain('.ex-hw .ex-hw-nombre { font-weight: 800; color: var(--proy-nombre); }');
+    for (const { id, c } of PALETAS) expect(contraste(c.accent, c['zona-proy']), `${id} chip / explorador`).toBeGreaterThanOrEqual(3);
+  });
+
+  it('carpetas madre rellenas del color de su tema: amarillas, salvo donde se confundirían con el acento o el fondo', () => {
+    const css = fs.readFileSync(path.resolve(HERE, '../../src/styles/workbench.css'), 'utf-8');
+    expect(css).toContain(':root .carpeta-madre { color: var(--carpeta-borde); fill: var(--carpeta); }');
+    // amarillas en todas menos en las que el acento o el fondo tiran a amarillo (Café, Bosque, Naranja, Limón, Arena)
+    const noAmarillas = PALETAS.filter((p) => p.c.carpeta !== PALETA.dark.c.carpeta).map((p) => p.id).sort();
+    expect(noAmarillas).toEqual(['arena', 'bosque', 'cafe', 'limon', 'naranja']);
+    const dTono = (a: string, b: string) => Math.abs(((tono(a).h - tono(b).h + 540) % 360) - 180);
+    for (const { id, base, c } of PALETAS) {
+      // no se confunden: otro tono que el acento, el fondo y el explorador (si tienen color)
+      for (const t of ['accent', 'bg', 'zona-proy'] as const) {
+        if (tono(c[t]).s > 0.2) expect(dTono(c.carpeta, c[t]), `${id} carpeta / ${t}`).toBeGreaterThanOrEqual(45);
+      }
+      // y se ven: en las oscuras, el relleno sobre el explorador y la ventana; en las claras, el borde (también sobre el botón «Nuevo»)
+      const fondos = base === 'dark' ? (['zona-proy', 'bg-elev'] as const) : (['zona-proy', 'bg-elev2', 'bg-elev'] as const);
+      for (const t of fondos) expect(contraste(base === 'dark' ? c.carpeta : c['carpeta-borde'], c[t]), `${id} carpeta / ${t}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('«Automático» es la oscura o la clara según el sistema; un valor guardado desconocido no rompe nada', () => {
     expect(paletaDe('system', true).id).toBe('dark');
     expect(paletaDe('system', false).id).toBe('light');

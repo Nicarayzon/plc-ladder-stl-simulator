@@ -9,6 +9,7 @@ export const TOKENS = [
   'text', 'text-dim', 'text-faint', 'accent', 'accent-bg', 'accent-text',
   'power', 'nopower', 'skipped', 'warn', 'warn-bg', 'err', 'err-bg', 'ok', 'ok-bg',
   'led-off', 'kop-wire', 'kop-sel', 'code-bg', 'shadow', 'run-bg', 'run-text', 'stop-bg', 'stop-text',
+  'carpeta', 'carpeta-borde', 'carpeta-mas',
 ] as const;
 export type Token = (typeof TOKENS)[number];
 export type Colores = Record<Token, string>;
@@ -16,7 +17,7 @@ export type Colores = Record<Token, string>;
 /** Los tres colores con los que se pintan los motivos de los papeles */
 export type ColoresMotivo = readonly [string, string, string];
 
-// «ambar» (Ámbar retro) se quitó en la 0.30.0: quien lo tenía guardado pasa a Café (src/store/settings.ts)
+// «ambar» (Ámbar retro) se quitó en la 0.26.0: quien lo tenía guardado pasa a Café (src/store/settings.ts)
 // 0.34.0: ocho más (cuatro oscuras y cuatro claras), las del final de cada línea
 export const PALETA_IDS = [
   'dark', 'light',
@@ -78,6 +79,28 @@ export function contraste(a: string, b: string): number {
 // ───────── paletas ─────────
 
 /** Las de siempre: copia exacta de theme.css. El explorador (`zona-proy`, sus filas y `proy-nombre`) sale de `zonaProyectos`, como en las demás. */
+/**
+ * Carpetas madre del explorador (y la de «Nuevo»): rellenas con `carpeta`, con su borde, y el «+» que crea carpetas
+ * (`carpeta-mas`). Amarillas, como en un explorador de archivos, salvo en los temas cuyo acento o fondo se acercan al
+ * amarillo (Café, Bosque, Naranja, Limón, Arena): ahí el amarillo se confundiría y llevan otro color que destaque.
+ * En las claras, el borde y el «+» son oscuros para que se distingan del fondo.
+ */
+type ColorCarpeta = 'amarillo' | 'azul' | 'turquesa';
+const CARPETA: Record<ColorCarpeta, Record<'dark' | 'light', Pick<Colores, 'carpeta' | 'carpeta-borde' | 'carpeta-mas'>>> = {
+  amarillo: {
+    dark: { 'carpeta': '#f6c445', 'carpeta-borde': '#dba52a', 'carpeta-mas': '#ffd23f' },
+    light: { 'carpeta': '#f6c445', 'carpeta-borde': '#8a6200', 'carpeta-mas': '#8a6200' },
+  },
+  azul: {
+    dark: { 'carpeta': '#7cc0f5', 'carpeta-borde': '#4f9fe0', 'carpeta-mas': '#8fcbf7' },
+    light: { 'carpeta': '#6cb4ee', 'carpeta-borde': '#1d5f99', 'carpeta-mas': '#1d5f99' },
+  },
+  turquesa: {
+    dark: { 'carpeta': '#5fd0c0', 'carpeta-borde': '#36a99a', 'carpeta-mas': '#6fdccb' },
+    light: { 'carpeta': '#5cc3b5', 'carpeta-borde': '#14695f', 'carpeta-mas': '#14695f' },
+  },
+};
+
 const OSCURO: Colores = {
   'bg': '#121418', 'bg-elev': '#191c21', 'bg-elev2': '#20242a', 'bg-elev3': '#282d34', 'bg-hover': '#2a3038',
   'zona-barra': '#191c21', 'zona-es': '#191c21', 'zona-prog': '#121418', 'zona-proy': '#1d2c3f', 'proy-hover': '#2b394b', 'proy-sel': '#253e5b', 'proy-nombre': '#ffffff',
@@ -87,6 +110,7 @@ const OSCURO: Colores = {
   'ok-bg': '#163524', 'led-off': '#343a43', 'kop-wire': '#8a94a0', 'kop-sel': '#f2b84b', 'code-bg': '#15181c',
   'shadow': '0 6px 24px rgba(0, 0, 0, 0.45)',
   'run-bg': '#22c55e', 'run-text': '#03200d', 'stop-bg': '#dc2626', 'stop-text': '#ffffff',
+  ...CARPETA.amarillo.dark,
 };
 const CLARO: Colores = {
   'bg': '#f3f5f8', 'bg-elev': '#ffffff', 'bg-elev2': '#eef1f5', 'bg-elev3': '#e3e8ee', 'bg-hover': '#e6ebf1',
@@ -97,6 +121,7 @@ const CLARO: Colores = {
   'ok-bg': '#ddf4e7', 'led-off': '#cfd5dc', 'kop-wire': '#6b7480', 'kop-sel': '#d48806', 'code-bg': '#f8f9fb',
   'shadow': '0 6px 24px rgba(20, 30, 50, 0.15)',
   'run-bg': '#15803d', 'run-text': '#ffffff', 'stop-bg': '#c81e1e', 'stop-text': '#ffffff',
+  ...CARPETA.amarillo.light,
 };
 
 interface Semilla {
@@ -110,6 +135,8 @@ interface Semilla {
   acento: string;
   /** Texto sobre el acento (botón principal) */
   acentoTexto?: string;
+  /** Color de las carpetas madre, si el amarillo se confunde con el acento o con el fondo (ver CARPETA) */
+  carpeta?: ColorCarpeta;
   /** Cambios sobre lo que sale de la mezcla (colores de estado, selección…) */
   extra?: Partial<Colores>;
 }
@@ -179,6 +206,7 @@ function derivar(s: Semilla): Colores {
       'ok': estado.ok, 'ok-bg': mezclar(fondo, estado.ok, 0.15), 'led-off': m(0.16), 'kop-wire': m(0.6), 'kop-sel': estado['kop-sel'],
       'code-bg': m(0.015), 'shadow': '0 6px 24px rgba(0, 0, 0, 0.5)',
       ...BOTONES_CPU.dark,
+      ...CARPETA[s.carpeta ?? 'amarillo'].dark,
       ...s.extra,
     };
   }
@@ -196,6 +224,7 @@ function derivar(s: Semilla): Colores {
     'ok': estado.ok, 'ok-bg': mezclar(sup, estado.ok, 0.13), 'led-off': m(0.17), 'kop-wire': m(0.63), 'kop-sel': estado['kop-sel'],
     'code-bg': mezclar(fondo, sup, 0.8), 'shadow': `0 6px 24px rgba(${r}, ${g}, ${b}, 0.15)`,
     ...BOTONES_CPU.light,
+    ...CARPETA[s.carpeta ?? 'amarillo'].light,
     ...s.extra,
   };
 }
@@ -234,7 +263,7 @@ export const PALETAS: Paleta[] = [
   },
   {
     id: 'naranja', base: 'light', motivo: ['#f28a2e', '#f7bd4f', '#e8603c'],
-    c: derivar({ base: 'light', fondo: '#fce8d6', superficie: '#fff8f1', tinta: '#3a2210', acento: '#b04c08' }),
+    c: derivar({ base: 'light', fondo: '#fce8d6', superficie: '#fff8f1', tinta: '#3a2210', acento: '#b04c08', carpeta: 'azul' }),
   },
   {
     id: 'menta', base: 'light', motivo: ['#16a37a', '#6fd1b0', '#f2b84a'],
@@ -250,7 +279,7 @@ export const PALETAS: Paleta[] = [
   },
   {
     id: 'cafe', base: 'dark', motivo: ['#e2a15c', '#c8724a', '#93bb6c'],
-    c: derivar({ base: 'dark', fondo: '#1b120b', tinta: '#f0e4d8', acento: '#e2a15c', acentoTexto: '#1f1307' }),
+    c: derivar({ base: 'dark', fondo: '#1b120b', tinta: '#f0e4d8', acento: '#e2a15c', acentoTexto: '#1f1307', carpeta: 'turquesa' }),
   },
   // ── 0.34.0 ──
   {
@@ -271,7 +300,7 @@ export const PALETAS: Paleta[] = [
   {
     // verde muy oscuro con dorado; los avisos, que con este acento se confundirían, van en naranja
     id: 'bosque', base: 'dark', motivo: ['#cfa850', '#6fbf8a', '#e8825a'],
-    c: derivar({ base: 'dark', fondo: '#0a140e', tinta: '#edf6ef', acento: '#cfa850', acentoTexto: '#1c1503', extra: { warn: '#ff9d4d', 'kop-sel': '#ff9d4d' } }),
+    c: derivar({ base: 'dark', fondo: '#0a140e', tinta: '#edf6ef', acento: '#cfa850', acentoTexto: '#1c1503', carpeta: 'azul', extra: { warn: '#ff9d4d', 'kop-sel': '#ff9d4d' } }),
   },
   {
     id: 'turquesa', base: 'light', motivo: ['#0e9aa7', '#5fd0cf', '#f2a65a'],
@@ -279,11 +308,11 @@ export const PALETAS: Paleta[] = [
   },
   {
     id: 'limon', base: 'light', motivo: ['#c9b400', '#9bc53d', '#f28a2e'],
-    c: derivar({ base: 'light', fondo: '#f5efc6', superficie: '#fffdf0', tinta: '#2d290b', acento: '#6c6400' }),
+    c: derivar({ base: 'light', fondo: '#f5efc6', superficie: '#fffdf0', tinta: '#2d290b', acento: '#6c6400', carpeta: 'azul' }),
   },
   {
     id: 'arena', base: 'light', motivo: ['#b9793c', '#d9b382', '#5f9c8a'],
-    c: derivar({ base: 'light', fondo: '#eee2cf', superficie: '#fbf7ee', tinta: '#281f15', acento: '#87481c' }),
+    c: derivar({ base: 'light', fondo: '#eee2cf', superficie: '#fbf7ee', tinta: '#281f15', acento: '#87481c', carpeta: 'turquesa' }),
   },
   {
     // gris neutro, casi sin color: el acento es un gris azulado oscuro

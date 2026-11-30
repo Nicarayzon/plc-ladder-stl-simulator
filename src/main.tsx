@@ -17,4 +17,14 @@ aplicarTema(document, useSettings.getState().theme);
 aplicarZoomAwl(document, useSettings.getState().awlZoom);
 useSettings.subscribe((s, antes) => { if (s.awlZoom !== antes.awlZoom) aplicarZoomAwl(document, s.awlZoom); });
 
+// soltar un archivo o una carpeta fuera de una zona que lo admita (la de «Nuevo proyecto») no debe abrirlo en la
+// ventana, que dejaría de enseñar la app: se ignora
+for (const tipo of ['dragover', 'drop'] as const) {
+  window.addEventListener(tipo, (e) => {
+    if (e.defaultPrevented || !e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'none';
+  });
+}
+
 createRoot(document.getElementById('root')!).render(<App />);
