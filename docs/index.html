@@ -30,7 +30,7 @@
     "@type": "SoftwareApplication",
     "name": "Automatizacion",
     "alternateName": "Simulador de PLC en KOP y AWL",
-    "description": "Simulador de autómatas programables (PLC) para aprender a programar en KOP (esquema de contactos, Ladder) y AWL (lista de instrucciones, STL), con teoría, ejemplos resueltos, temporizadores, contadores, analizador lógico, marca de ciclo y bloques de biblioteca (FC 82 y FC 83).",
+    "description": "Simulador de autómatas programables (PLC) para aprender a programar en KOP (esquema de contactos, Ladder) y AWL (lista de instrucciones, STL), con teoría, ejemplos resueltos, temporizadores, contadores, analizador lógico, marca de ciclo, bloques de biblioteca (FC 82 y FC 83) e importación de los ejercicios de un proyecto de clase, que convierte a AWL.",
     "url": "https://nicarayzon.github.io/plc-ladder-stl-simulator/",
     "downloadUrl": "https://github.com/Nicarayzon/plc-ladder-stl-simulator/releases/latest",
     "screenshot": "https://nicarayzon.github.io/plc-ladder-stl-simulator/images/img5.png",
@@ -116,9 +116,9 @@
       </div>
 
       <div class="contenedor">
-        <figure class="captura captura-portada" data-captura="img5">
+        <figure class="captura captura-portada" data-captura="img5" data-escala="1">
           <div class="captura-marco">
-            <img alt="Simulador de PLC Automatizacion: programa AWL en RUN con Observar, entradas y salidas y cronograma de señales" width="1304" height="951">
+            <img alt="Simulador de PLC Automatizacion: carpetas de proyectos con su Hardware, programa AWL en RUN con Observar, entradas y salidas y cronograma de señales" width="1437" height="849">
           </div>
         </figure>
       </div>
@@ -279,7 +279,7 @@
         <div class="encabezado">
           <p class="antetitulo">Funciones</p>
           <h2>Funciones del simulador, pantalla a pantalla</h2>
-          <p>De la teoría y los ejemplos a tus propios proyectos con entradas, salidas, marcas, cronogramas, el hardware de la CPU y la biblioteca estándar.</p>
+          <p>De la teoría y los ejemplos a tus propios proyectos, o a los ejercicios que traigas de clase, con entradas, salidas, marcas, cronogramas, el hardware de la CPU y la biblioteca estándar.</p>
         </div>
 
         <div class="pasos">
@@ -358,44 +358,67 @@
             </figure>
           </article>
 
-          <!-- img6, img7, img8, img9 -->
+          <!-- img30, img31, img32, img8 -->
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
                 <p class="paso-num">05</p>
                 <h3>Tus proyectos, organizados en carpetas</h3>
-                <p>En el simulador libre, cada proyecto es una carpeta con dos partes: «Equipo(1)», con el hardware de la CPU, y «Bloques», con el OB1, las funciones, los bloques de biblioteca y las tablas de variables. Se crea en cuatro pasos, y después puedes añadirle todo lo que necesites.</p>
+                <p>En el simulador libre, los proyectos van dentro de carpetas. Cada carpeta tiene un solo «Hardware», el de la CPU, que vale para todos sus proyectos, y cada proyecto tiene su carpeta «Bloques», con el OB1, las funciones, los bloques de biblioteca y las tablas de variables.</p>
               </div>
               <ul class="lista">
-                <li>Renombra, duplica y exporta proyectos (<code>.json</code>) o su fuente AWL (<code>.awl</code>), e impórtalos en otro equipo.</li>
+                <li>«Nuevo» crea una carpeta con su primer proyecto, o importa tus ejercicios de clase (paso 06).</li>
+                <li>El «+» de cada carpeta añade otro proyecto, con el nombre ya puesto.</li>
+                <li>Renombra, duplica, mueve a otra carpeta y exporta proyectos (<code>.json</code>) o su fuente AWL (<code>.awl</code>), e impórtalos en otro equipo.</li>
                 <li>Todo se guarda en tu ordenador: sin cuentas y sin conexión.</li>
               </ul>
             </div>
             <div class="galeria galeria-4">
-              <figure class="captura" data-captura="img6">
-                <div class="captura-marco"><img alt="Botón «Nuevo» del explorador de proyectos" width="220" height="48" loading="lazy"></div>
+              <figure class="captura" data-captura="img30">
+                <div class="captura-marco"><img alt="Cabecera del explorador de proyectos con el botón «Nuevo», que lleva un «+» y una carpeta" width="262" height="41" loading="lazy"></div>
                 <figcaption><b>1</b>Pulsa «Nuevo» en el explorador de proyectos.</figcaption>
               </figure>
-              <figure class="captura" data-captura="img7">
-                <div class="captura-marco"><img alt="Diálogo «Nuevo proyecto» para escribir el nombre de la carpeta" width="419" height="184" loading="lazy"></div>
-                <figcaption><b>2</b>Ponle nombre a la carpeta.</figcaption>
+              <figure class="captura" data-captura="img31">
+                <div class="captura-marco"><img alt="Ventana «Nueva carpeta»: «Carpeta nueva» con su nombre y el botón «Crear», o «Importar ejercicios de clase» con la zona para arrastrar" width="640" height="563" loading="lazy"></div>
+                <figcaption><b>2</b>Ponle nombre a la carpeta, o arrastra la de tu proyecto de clase.</figcaption>
+              </figure>
+              <figure class="captura" data-captura="img32">
+                <div class="captura-marco"><img alt="Explorador con las carpetas «Mis proyectos» y «Prácticas de clase»: el Hardware en la primera fila, los proyectos y el OB1 dentro de «Bloques»" width="262" height="317" loading="lazy"></div>
+                <figcaption><b>3</b>La carpeta, con su «Hardware» arriba y sus proyectos debajo. Su «+» crea otro proyecto.</figcaption>
               </figure>
               <figure class="captura" data-captura="img8">
                 <div class="captura-marco"><img alt="Menú de clic derecho de un proyecto: crear OB1, FC1, OB100 o tabla de variables" width="425" height="227" loading="lazy"></div>
-                <figcaption><b>3</b>Con clic derecho, crea el OB1, una función FC, el OB100 de arranque o una tabla de variables.</figcaption>
-              </figure>
-              <figure class="captura" data-captura="img9">
-                <div class="captura-marco"><img alt="Proyecto vacío con el aviso «Falta el OB1» y el botón «Crear OB1»" width="520" height="293" loading="lazy"></div>
-                <figcaption><b>4</b>Un proyecto vacío te recuerda que falta el OB1, el bloque que la CPU ejecuta en cada ciclo.</figcaption>
+                <figcaption><b>4</b>Con clic derecho en un proyecto, crea el OB1, una función FC, el OB100 de arranque o una tabla de variables.</figcaption>
               </figure>
             </div>
+          </article>
+
+          <!-- img33 -->
+          <article class="paso paso-ancho">
+            <div class="paso-texto">
+              <div>
+                <p class="paso-num">06</p>
+                <h3>Trae tus ejercicios de clase</h3>
+                <p>¿Ya tienes tus ejercicios en el proyecto de clase? En la ventana de «Nuevo», arrastra la carpeta del proyecto (la que tiene el archivo <code>.s7p</code>) o el <code>.zip</code> con el proyecto archivado. La app convierte sus bloques a AWL y crea una carpeta con un proyecto por cada programa, listo para simular.</p>
+              </div>
+              <ul class="lista">
+                <li>Da igual que los escribieras en KOP, FUP o AWL: salen en AWL, con sus segmentos, títulos, comentarios y metas de salto.</li>
+                <li>Antes de importar ves qué programas hay, si cada uno compila y el AWL de cada bloque, y eliges el nombre de la carpeta.</li>
+                <li>Las llamadas al FC 82 y al FC 83 usan los bloques de la biblioteca estándar (paso 13).</li>
+                <li>Los FB, los bloques de datos y las tablas de variables todavía no se importan, y la app te avisa.</li>
+                <li>Todo se hace en tu ordenador: el proyecto no se envía a ningún sitio.</li>
+              </ul>
+            </div>
+            <figure class="captura" data-captura="img33">
+              <div class="captura-marco"><img alt="Vista previa de la importación: la carpeta «Prácticas de clase» con cinco programas para marcar y el AWL del primero, con sus segmentos y comentarios" width="980" height="690" loading="lazy"></div>
+            </figure>
           </article>
 
           <!-- img10, img11 -->
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">06</p>
+                <p class="paso-num">07</p>
                 <h3>Editor AWL con «Observar»</h3>
                 <p>El programa se escribe por segmentos, cada uno con su título. En RUN, «Observar» muestra junto a cada línea el RLO, el STA y los dos acumuladores, y al lado de cada operando, su valor en ese momento.</p>
               </div>
@@ -420,7 +443,7 @@
           <article class="paso">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">07</p>
+                <p class="paso-num">08</p>
                 <h3>Entradas y salidas a mano</h3>
                 <p>Las entradas son interruptores de palanca y las salidas, pilotos que se encienden. <code>E 124.0</code>–<code>E 125.7</code> y <code>A 124.0</code>–<code>A 125.7</code> están siempre a la vista, y además aparecen las que use tu programa, con su símbolo si lo tiene.</p>
               </div>
@@ -439,12 +462,12 @@
           <article class="paso paso-inv">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">08</p>
+                <p class="paso-num">09</p>
                 <h3>Marcas por bytes y marca de ciclo</h3>
                 <p>Las marcas que usa el programa se agrupan por byte, con sus ocho bits en fila; los que no usa salen atenuados.</p>
               </div>
               <ul class="lista">
-                <li>Actívala en el hardware del equipo (paso 09) y su byte aparece arriba: cada bit oscila solo, de 0,1 s a 2 s, con su periodo debajo.</li>
+                <li>Actívala en el Hardware de la carpeta (paso 10) y su byte aparece arriba: cada bit oscila solo, de 0,1 s a 2 s, con su periodo debajo.</li>
                 <li>Perfecta para intermitentes: <code>U M 0.5</code> / <code>= A 124.7</code> hace parpadear una salida con periodo de 1 s.</li>
               </ul>
             </div>
@@ -464,15 +487,15 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">09</p>
-                <h3>Hardware del equipo: la marca de ciclo, como en la CPU real</h3>
-                <p>En el explorador, <b>Equipo(1) ▸ Hardware</b> abre el bastidor con la fuente, la CPU compacta y sus entradas y salidas integradas. Doble clic en la CPU abre sus propiedades: en «Ciclo/Marca de ciclo» se activa la marca de ciclo y se elige su byte.</p>
+                <p class="paso-num">10</p>
+                <h3>Hardware de la carpeta: la marca de ciclo, como en la CPU real</h3>
+                <p>En el explorador, <b>Hardware</b>, la primera fila de cada carpeta, abre el bastidor con la fuente, la CPU compacta y sus entradas y salidas integradas. Se configura una vez y vale para todos los proyectos de la carpeta. Doble clic en la CPU abre sus propiedades: en «Ciclo/Marca de ciclo» se activa la marca de ciclo y se elige su byte.</p>
               </div>
               <ul class="lista">
                 <li>Como en la CPU real, funciona después de «Guardar y compilar» y «Cargar en módulo», que pide pasar la CPU a STOP y luego a RUN.</li>
                 <li>Si lo guardado aún no está cargado, la franja de estado te lo avisa.</li>
                 <li>El botón «Hardware» de la barra es un atajo a la misma ventana.</li>
-                <li>¿Primera vez? Una guía paso a paso te señala dónde pulsar, de «Equipo(1) ▸ Hardware» a «Cargar en módulo». Se abre con el botón «Hardware» mientras la marca de ciclo no está cargada, y desde la Ayuda.</li>
+                <li>¿Primera vez? Una guía paso a paso te señala dónde pulsar, de «Hardware» a «Cargar en módulo». Se abre con el botón «Hardware» mientras la marca de ciclo no está cargada, y desde la Ayuda.</li>
               </ul>
             </div>
             <div class="galeria galeria-2">
@@ -491,7 +514,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">10</p>
+                <p class="paso-num">11</p>
                 <h3>Señales E/S: el cronograma</h3>
                 <p>En el panel de abajo, un cronograma dibuja cómo cambian con el tiempo las entradas, salidas, marcas, temporizadores y contadores que elijas. Aquí, <code>M 0.2</code> es la marca de ciclo de 0,4 s.</p>
               </div>
@@ -511,7 +534,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">11</p>
+                <p class="paso-num">12</p>
                 <h3>Tabla de variables: observar y forzar</h3>
                 <p>Con clic derecho en el OB1 → «Insertar nuevo objeto» → «Tabla de variables» se abre <code>VAT_1</code> en una ventana dentro de la app, que se queda encima mientras sigues programando. Las lentes leen los valores de la CPU en vivo.</p>
               </div>
@@ -537,7 +560,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">12</p>
+                <p class="paso-num">13</p>
                 <h3>Biblioteca estándar: FC 82 y FC 83</h3>
                 <p>La ventana «Biblioteca estándar» trae bloques ya hechos: el <b>FC 82 (RSET)</b> pone a 0 de una vez un rango de bits y el <b>FC 83 (SSET)</b> lo pone a 1. Por ejemplo, para borrar todas las etapas de un GRAFCET al reiniciar la secuencia.</p>
               </div>
@@ -554,7 +577,7 @@
                 <figcaption>La biblioteca, con la ayuda del FC 82 abierta (<kbd>F1</kbd>).</figcaption>
               </figure>
               <figure class="captura" data-captura="img27">
-                <div class="captura-marco"><img alt="Editor AWL en RUN con CALL FC 83 y CALL FC 82 y sus parámetros, y el explorador con los dos bloques protegidos en la carpeta Bloques" width="871" height="419" loading="lazy"></div>
+                <div class="captura-marco"><img alt="Editor AWL en RUN con CALL FC 83 y CALL FC 82 y sus parámetros, y el explorador con los dos bloques protegidos en la carpeta Bloques del proyecto" width="871" height="447" loading="lazy"></div>
                 <figcaption>Las llamadas con sus parámetros, y los dos bloques, protegidos, en «Bloques».</figcaption>
               </figure>
             </div>
@@ -707,6 +730,10 @@
           <details>
             <summary>¿Necesito un autómata real para practicar?</summary>
             <p>No. El simulador hace de CPU: activas las entradas con interruptores o con el teclado, ves las salidas, las marcas, los temporizadores y los contadores, y puedes avanzar instrucción a instrucción. Cuando trabajes con un autómata real, llegarás con el programa ya probado.</p>
+          </details>
+          <details id="ejercicios-de-clase">
+            <summary>¿Puedo abrir los ejercicios que hice en clase?</summary>
+            <p>Sí, desde la versión 0.30.0. Pulsa «Nuevo» y arrastra la carpeta del proyecto (la que tiene el archivo <code>.s7p</code>) o su <code>.zip</code>. La app convierte los bloques a AWL, aunque estén escritos en KOP o FUP, y crea una carpeta con un proyecto por cada programa. Todo se hace en tu ordenador. Si algún ejercicio no se importa bien, cuéntalo en <a href="https://github.com/Nicarayzon/plc-ladder-stl-simulator/discussions">Discussions</a> o abre una <a href="https://github.com/Nicarayzon/plc-ladder-stl-simulator/issues">incidencia</a>.</p>
           </details>
           <details>
             <summary>macOS dice que no puede abrir la app</summary>

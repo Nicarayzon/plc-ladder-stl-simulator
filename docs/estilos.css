@@ -272,7 +272,7 @@ kbd {
 /* ───────── Capturas ───────── */
 
 .captura { margin: 0; min-width: 0; }
-/* web.js le da el ancho de la imagen (la mitad de sus píxeles: capturas Retina) */
+/* web.js le da el ancho de la imagen (la mitad de sus píxeles: capturas Retina; con data-escala="1", todos) */
 .captura-marco {
   max-width: 100%; margin-inline: auto;
   border: 1px solid var(--border-strong); border-radius: var(--radius);

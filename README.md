@@ -23,10 +23,10 @@
   <a href="#contacto">Contacto</a>
 </p>
 
-> **English:** free desktop PLC simulator to learn Ladder (KOP/LAD) and Statement List (AWL/STL) programming. Available in English, Spanish and German (interface, theory and examples; change it in Settings ▸ Language). Code can be written with English or German mnemonics.
+> **English:** free desktop PLC simulator to learn Ladder (KOP/LAD) and Statement List (AWL/STL) programming. Available in English, Spanish and German (interface, theory and examples; change it in Settings ▸ Language). Code can be written with English or German mnemonics. It can also import the exercises of a class project (its folder or .zip) and convert them to STL.
 
 <p align="center">
-  <img src="docs/images/img5.png" alt="Simulador libre: programa AWL en RUN con Observar, entradas y salidas y cronograma de señales">
+  <img src="docs/images/img5.png" alt="Simulador libre: carpetas de proyectos con su Hardware, programa AWL en RUN con Observar, entradas y salidas y cronograma de señales">
 </p>
 
 ## Qué es
@@ -54,7 +54,7 @@ Trae la teoría completa y 31 ejemplos resueltos que se ejecutan, para estudiar 
 - CPU de dos acumuladores con palabra de estado, temporizadores, contadores, saltos y aritmética.
 - Bloques OB1, funciones FC y OB100 de arranque.
 - **Biblioteca estándar** con el FC 82 (RSET) y el FC 83 (SSET), que ponen a 0 o a 1 un rango de bits: se arrastran al proyecto y se llaman con `CALL` y sus parámetros, en AWL o con su cuadro en KOP.
-- **Marca de ciclo** en el Hardware del equipo, en el byte que elijas (de 0,1 s a 2 s): se activa en las propiedades de la CPU y funciona al «Cargar en módulo», como en la CPU real. Una guía señala en la app, paso a paso, dónde pulsar.
+- **Marca de ciclo** en el Hardware de la carpeta, en el byte que elijas (de 0,1 s a 2 s): se activa en las propiedades de la CPU y funciona al «Cargar en módulo», como en la CPU real. Una guía señala en la app, paso a paso, dónde pulsar.
 
 **Entradas, salidas y señales**
 - Entradas como **interruptores de palanca** y salidas como **pilotos**: `E 124.0`–`E 125.7` y `A 124.0`–`A 125.7` siempre a la vista, más las que use tu programa.
@@ -69,8 +69,9 @@ Trae la teoría completa y 31 ejemplos resueltos que se ejecutan, para estudiar 
 - **En español, inglés y alemán:** la interfaz, los menús, la teoría y los ejemplos. La primera vez se abre en el idioma del sistema y se cambia en «Ajustes ▸ Idioma».
 
 **Tus proyectos**
-- Cada proyecto es una carpeta con su equipo (el Hardware) y sus bloques y tablas de variables.
-- Renombra, duplica y exporta proyectos (`.json`) o su fuente AWL (`.awl`), e impórtalos en otro equipo.
+- **Carpetas de proyectos:** «Nuevo» crea una carpeta y su «+» le añade proyectos. Cada carpeta tiene un solo **Hardware** para todos sus proyectos, y cada proyecto, sus bloques y tablas de variables.
+- **Importa tus ejercicios de clase:** arrastra la carpeta del proyecto (la que tiene el archivo `.s7p`) o su `.zip`. La app convierte los bloques a AWL, aunque estén escritos en KOP o FUP, y crea una carpeta con un proyecto por cada programa, con una vista previa antes de importar.
+- Renombra, duplica, mueve a otra carpeta y exporta proyectos (`.json`) o su fuente AWL (`.awl`), e impórtalos en otro equipo.
 - Todo se guarda en tu ordenador: sin cuentas y sin conexión.
 
 ## Capturas
@@ -91,6 +92,14 @@ Trae la teoría completa y 31 ejemplos resueltos que se ejecutan, para estudiar 
   <tr>
     <td>La tabla de variables, encima del código.</td>
     <td>El cronograma de señales, con la marca de ciclo.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/img33.png" alt="Vista previa al importar un proyecto de clase: los programas para marcar y el AWL del primero"></td>
+    <td><img src="docs/images/img27.png" alt="Carpeta de proyectos con su Hardware y un programa en RUN que llama al FC 83 y al FC 82 de la biblioteca estándar"></td>
+  </tr>
+  <tr>
+    <td>Importar los ejercicios de clase: vista previa antes de crear la carpeta.</td>
+    <td>Una carpeta con su Hardware, y la biblioteca estándar (FC 82 y FC 83) en RUN.</td>
   </tr>
 </table>
 
@@ -162,6 +171,7 @@ npx playwright test   # de extremo a extremo, sobre la app compilada (después d
 | Carpeta | Contenido |
 |---|---|
 | `src/core/` | Motor: compilador AWL, CPU, temporizadores, contadores y traducción DE ↔ EN |
+| `src/core/importar/` | Importar los ejercicios de un proyecto de clase: sus tablas, su código compilado y los `.zip` |
 | `src/kop/` | Editor KOP: modelo, dibujo, flujo de corriente y compilación a AWL |
 | `src/sim/` | Bucle en tiempo real, entradas y salidas, forzado y analizador |
 | `src/ui/` | Interfaz: banco de trabajo, editores, paneles y pantallas |

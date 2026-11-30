@@ -29,7 +29,7 @@
     "@type": "SoftwareApplication",
     "name": "Automatizacion",
     "alternateName": "PLC simulator for Ladder and STL",
-    "description": "Programmable logic controller (PLC) simulator to learn Ladder logic (LAD, KOP) and Statement List (STL, AWL) programming, with theory, worked examples, timers, counters, a logic analyzer, clock memory and library blocks (FC 82 and FC 83). The interface is available in English, Spanish and German.",
+    "description": "Programmable logic controller (PLC) simulator to learn Ladder logic (LAD, KOP) and Statement List (STL, AWL) programming, with theory, worked examples, timers, counters, a logic analyzer, clock memory, library blocks (FC 82 and FC 83) and import of the exercises of a class project, converted to STL. The interface is available in English, Spanish and German.",
     "url": "https://nicarayzon.github.io/plc-ladder-stl-simulator/en/",
     "downloadUrl": "https://github.com/Nicarayzon/plc-ladder-stl-simulator/releases/latest",
     "screenshot": "https://nicarayzon.github.io/plc-ladder-stl-simulator/images/img5.png",
@@ -115,9 +115,9 @@
       </div>
 
       <div class="contenedor">
-        <figure class="captura captura-portada" data-captura="img5">
+        <figure class="captura captura-portada" data-captura="img5" data-escala="1">
           <div class="captura-marco">
-            <img alt="Automatizacion PLC simulator: an STL program in RUN with monitoring, inputs and outputs and a signal timing chart" width="1304" height="951">
+            <img alt="Automatizacion PLC simulator: project folders with their Hardware, an STL program in RUN with monitoring, inputs and outputs and a signal timing chart" width="1437" height="849">
           </div>
         </figure>
       </div>
@@ -278,7 +278,7 @@
         <div class="encabezado">
           <p class="antetitulo">Features</p>
           <h2>Simulator features, screen by screen</h2>
-          <p>From the theory and the examples to your own projects with inputs, outputs, memory bits, timing charts, the CPU hardware and the standard library. The screenshots show the app in Spanish; in Settings ▸ Language you can switch it to English.</p>
+          <p>From the theory and the examples to your own projects, or the exercises you bring from class, with inputs, outputs, memory bits, timing charts, the CPU hardware and the standard library. The screenshots show the app in Spanish; in Settings ▸ Language you can switch it to English.</p>
         </div>
 
         <div class="pasos">
@@ -357,44 +357,67 @@
             </figure>
           </article>
 
-          <!-- img6, img7, img8, img9 -->
+          <!-- img30, img31, img32, img8 -->
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
                 <p class="paso-num">05</p>
                 <h3>Your projects, organized in folders</h3>
-                <p>In the free simulator, each project is a folder with two parts: «Equipo(1)» (Station(1)), with the CPU hardware, and «Bloques» (Blocks), with OB1, the functions, the library blocks and the variable tables. You create it in four steps, and then you can add whatever you need.</p>
+                <p>In the free simulator, projects go inside folders. Each folder has a single «Hardware», the one of the CPU, which applies to all its projects, and each project has its «Bloques» (Blocks) folder, with OB1, the functions, the library blocks and the variable tables.</p>
               </div>
               <ul class="lista">
-                <li>Rename, duplicate and export projects (<code>.json</code>) or their STL source (<code>.awl</code>), and import them on another computer.</li>
+                <li>«Nuevo» (New) creates a folder with its first project, or imports your class exercises (step 06).</li>
+                <li>The «+» of each folder adds another project, with the name already filled in.</li>
+                <li>Rename, duplicate, move to another folder and export projects (<code>.json</code>) or their STL source (<code>.awl</code>), and import them on another computer.</li>
                 <li>Everything is saved on your computer: no accounts and no connection.</li>
               </ul>
             </div>
             <div class="galeria galeria-4">
-              <figure class="captura" data-captura="img6">
-                <div class="captura-marco"><img alt="«Nuevo» (New) button in the project explorer" width="220" height="48" loading="lazy"></div>
+              <figure class="captura" data-captura="img30">
+                <div class="captura-marco"><img alt="Header of the project explorer with the «Nuevo» (New) button, which has a «+» and a folder" width="262" height="41" loading="lazy"></div>
                 <figcaption><b>1</b>Press «Nuevo» (New) in the project explorer.</figcaption>
               </figure>
-              <figure class="captura" data-captura="img7">
-                <div class="captura-marco"><img alt="New project dialog to type the folder name" width="419" height="184" loading="lazy"></div>
-                <figcaption><b>2</b>Give the folder a name.</figcaption>
+              <figure class="captura" data-captura="img31">
+                <div class="captura-marco"><img alt="«Nueva carpeta» (New folder) window: «Carpeta nueva» (New folder) with its name and the «Crear» (Create) button, or «Importar ejercicios de clase» (Import class exercises) with the drop zone" width="640" height="563" loading="lazy"></div>
+                <figcaption><b>2</b>Give the folder a name, or drag the folder of your class project.</figcaption>
+              </figure>
+              <figure class="captura" data-captura="img32">
+                <div class="captura-marco"><img alt="Explorer with the folders «Mis proyectos» (My projects) and «Prácticas de clase» (Class practice): the Hardware in the first row, the projects and OB1 inside «Bloques» (Blocks)" width="262" height="317" loading="lazy"></div>
+                <figcaption><b>3</b>The folder, with its «Hardware» at the top and its projects below. Its «+» creates another project.</figcaption>
               </figure>
               <figure class="captura" data-captura="img8">
                 <div class="captura-marco"><img alt="Right-click menu of a project: create OB1, FC1, OB100 or a variable table" width="425" height="227" loading="lazy"></div>
-                <figcaption><b>3</b>Right-click to create OB1, an FC function, the OB100 startup block or a variable table.</figcaption>
-              </figure>
-              <figure class="captura" data-captura="img9">
-                <div class="captura-marco"><img alt="Empty project with the warning that OB1 is missing and a button to create it" width="520" height="293" loading="lazy"></div>
-                <figcaption><b>4</b>An empty project reminds you that OB1 is missing: the block the CPU runs in every cycle.</figcaption>
+                <figcaption><b>4</b>Right-click a project to create OB1, an FC function, the OB100 startup block or a variable table.</figcaption>
               </figure>
             </div>
+          </article>
+
+          <!-- img33 -->
+          <article class="paso paso-ancho">
+            <div class="paso-texto">
+              <div>
+                <p class="paso-num">06</p>
+                <h3>Bring your class exercises</h3>
+                <p>Do you already have your exercises in the class project? In the «Nuevo» (New) window, drag the project folder (the one with the <code>.s7p</code> file) or the <code>.zip</code> with the archived project. The app converts its blocks to STL and creates a folder with one project for each program, ready to simulate.</p>
+              </div>
+              <ul class="lista">
+                <li>It doesn’t matter whether you wrote them in LAD, FBD or STL: they come out in STL, with their networks, titles, comments and jump labels.</li>
+                <li>Before importing you see which programs there are, whether each one compiles and the STL of every block, and you choose the folder name.</li>
+                <li>Calls to FC 82 and FC 83 use the blocks of the standard library (step 13).</li>
+                <li>FBs, data blocks and variable tables are not imported yet, and the app tells you so.</li>
+                <li>Everything happens on your computer: the project is not sent anywhere.</li>
+              </ul>
+            </div>
+            <figure class="captura" data-captura="img33">
+              <div class="captura-marco"><img alt="Import preview: the folder «Prácticas de clase» (Class practice) with five programs to tick and the STL of the first one, with its networks and comments" width="980" height="690" loading="lazy"></div>
+            </figure>
           </article>
 
           <!-- img10, img11 -->
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">06</p>
+                <p class="paso-num">07</p>
                 <h3>STL editor with «Observar» (Monitor)</h3>
                 <p>The program is written in networks, each with its own title. In RUN, «Observar» shows the RLO, the STA and both accumulators next to each line, and the current value next to each operand.</p>
               </div>
@@ -419,7 +442,7 @@
           <article class="paso">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">07</p>
+                <p class="paso-num">08</p>
                 <h3>Inputs and outputs by hand</h3>
                 <p>Inputs are toggle switches and outputs are lamps that light up. <code>I 124.0</code>–<code>I 125.7</code> and <code>Q 124.0</code>–<code>Q 125.7</code> are always visible (<code>E</code> and <code>A</code> with the German mnemonics), plus the ones your program uses, with their symbol if they have one.</p>
               </div>
@@ -438,12 +461,12 @@
           <article class="paso paso-inv">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">08</p>
+                <p class="paso-num">09</p>
                 <h3>Memory bits by byte and clock memory</h3>
                 <p>The memory bits used by the program are grouped by byte, with their eight bits in a row; the ones it does not use are dimmed.</p>
               </div>
               <ul class="lista">
-                <li>Enable it in the station hardware (step 09) and its byte appears at the top: each bit oscillates by itself, from 0.1 s to 2 s, with its period below it.</li>
+                <li>Enable it in the Hardware of the folder (step 10) and its byte appears at the top: each bit oscillates by itself, from 0.1 s to 2 s, with its period below it.</li>
                 <li>Perfect for flashing lights: <code>A M 0.5</code> / <code>= Q 124.7</code> makes an output flash with a 1 s period.</li>
               </ul>
             </div>
@@ -463,15 +486,15 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">09</p>
-                <h3>Station hardware: the clock memory, as on the real CPU</h3>
-                <p>In the explorer, <b>Equipo(1) ▸ Hardware</b> (Station(1) ▸ Hardware) opens the rack with the power supply, the compact CPU and its integrated inputs and outputs. Double-click the CPU to open its properties: the «Ciclo/Marca de ciclo» (Cycle/Clock memory) tab enables the clock memory and sets its byte.</p>
+                <p class="paso-num">10</p>
+                <h3>Folder hardware: the clock memory, as on the real CPU</h3>
+                <p>In the explorer, <b>Hardware</b>, the first row of each folder, opens the rack with the power supply, the compact CPU and its integrated inputs and outputs. You configure it once and it applies to all the projects of the folder. Double-click the CPU to open its properties: the «Ciclo/Marca de ciclo» (Cycle/Clock memory) tab enables the clock memory and sets its byte.</p>
               </div>
               <ul class="lista">
                 <li>As on the real CPU, it works after «Guardar y compilar» (Save and compile) and «Cargar en módulo» (Download to module), which asks to switch the CPU to STOP and then back to RUN.</li>
                 <li>If what is saved is not downloaded yet, the status strip tells you.</li>
                 <li>The «Hardware» button of the toolbar is a shortcut to the same window.</li>
-                <li>First time? A step-by-step guide shows you where to click, from «Equipo(1) ▸ Hardware» to «Cargar en módulo». It opens from the «Hardware» button while the clock memory is not downloaded, and from the Help.</li>
+                <li>First time? A step-by-step guide shows you where to click, from «Hardware» to «Cargar en módulo». It opens from the «Hardware» button while the clock memory is not downloaded, and from the Help.</li>
               </ul>
             </div>
             <div class="galeria galeria-2">
@@ -490,7 +513,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">10</p>
+                <p class="paso-num">11</p>
                 <h3>I/O signals: the timing chart</h3>
                 <p>In the bottom panel, a timing chart draws how the inputs, outputs, memory bits, timers and counters you choose change over time. Here, <code>M 0.2</code> is the 0.4 s clock memory bit.</p>
               </div>
@@ -510,7 +533,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">11</p>
+                <p class="paso-num">12</p>
                 <h3>Variable table: monitor and modify</h3>
                 <p>Right-click OB1 → «Insertar nuevo objeto» → «Tabla de variables» (Insert new object → Variable table) to open <code>VAT_1</code> in a window inside the app, which stays on top while you keep programming. The glasses read the CPU values live.</p>
               </div>
@@ -536,7 +559,7 @@
           <article class="paso paso-ancho">
             <div class="paso-texto">
               <div>
-                <p class="paso-num">12</p>
+                <p class="paso-num">13</p>
                 <h3>Standard Library: FC 82 and FC 83</h3>
                 <p>The «Biblioteca estándar» (Standard Library) window brings ready-made blocks: <b>FC 82 (RSET)</b> resets a range of bits to 0 in one go and <b>FC 83 (SSET)</b> sets it to 1. For example, to clear all the steps of a GRAFCET when the sequence restarts.</p>
               </div>
@@ -553,7 +576,7 @@
                 <figcaption>The library, with the help of FC 82 open (<kbd>F1</kbd>).</figcaption>
               </figure>
               <figure class="captura" data-captura="img27">
-                <div class="captura-marco"><img alt="STL editor in RUN with CALL FC 83 and CALL FC 82 and their parameters, and the explorer with both protected blocks in the Blocks folder" width="871" height="419" loading="lazy"></div>
+                <div class="captura-marco"><img alt="STL editor in RUN with CALL FC 83 and CALL FC 82 and their parameters, and the explorer with both protected blocks in the Blocks folder of the project" width="871" height="447" loading="lazy"></div>
                 <figcaption>The calls with their parameters, and both blocks, protected, in «Bloques» (Blocks).</figcaption>
               </figure>
             </div>
@@ -706,6 +729,10 @@
           <details>
             <summary>Do I need a real PLC to practice?</summary>
             <p>No. The simulator acts as the CPU: you operate the inputs with switches or the keyboard, you see the outputs, memory bits, timers and counters, and you can step through the program instruction by instruction. When you work with a real PLC, you will arrive with the program already tested.</p>
+          </details>
+          <details id="ejercicios-de-clase">
+            <summary>Can I open the exercises I did in class?</summary>
+            <p>Yes, since version 0.30.0. Press «Nuevo» (New) and drag the project folder (the one with the <code>.s7p</code> file) or its <code>.zip</code>. The app converts the blocks to STL, even if they are written in LAD or FBD, and creates a folder with one project for each program. Everything happens on your computer. If an exercise doesn’t import well, post it in <a href="https://github.com/Nicarayzon/plc-ladder-stl-simulator/discussions">Discussions</a> or open an <a href="https://github.com/Nicarayzon/plc-ladder-stl-simulator/issues">issue</a>.</p>
           </details>
           <details>
             <summary>macOS says it cannot open the app</summary>

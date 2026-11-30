@@ -129,8 +129,10 @@ function prepararCapturas() {
       marco.style.width = '';
       fig.classList.add('sin-imagen');
     };
+    // Las capturas son Retina (2 píxeles por punto); data-escala="1" para una captura a resolución normal
+    const escala = Number(fig.dataset.escala) || 2;
     img.addEventListener('load', () => {
-      marco.style.width = `${img.naturalWidth / 2}px`;
+      marco.style.width = `${img.naturalWidth / escala}px`;
       fig.classList.add('con-imagen');
     });
     img.addEventListener('error', siguiente);
